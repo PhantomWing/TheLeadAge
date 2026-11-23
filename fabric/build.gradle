@@ -112,9 +112,15 @@ dependencies {
         localRuntime("maven.modrinth:farmers-delight-refabricated:${rootProject.farmers_delight_fabric_version}")
     }
 
-    // JEI, dev runtime only, so the plugin can actually be exercised in runClient.
-    if (!runningGameTest) {
+    // JEI, dev runtime only, so the plugin can actually be exercised in runClient. Not beside Create Fly: JEI resets the
+    // key mappings as it starts, Create Fly's KeyMappingMixin registers Ponder's key inside that reset the first time it
+    // runs, and the client died with a ConcurrentModificationException in KeyMapping.resetMapping, now and then, with
+    // JEI 31.10 and 31.23 alike. REI shows the recipes there instead, Create Fly's through its own plugin.
+    if (!runningGameTest && !loadCreateFly) {
         localRuntime "mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}"
+    }
+    if (!runningGameTest && loadCreateFly) {
+        localRuntime("maven.modrinth:rei:${rootProject.rei_fabric_version}")
     }
 
     // Yori3o's Grappling Hooks, which reads the Lead Grappling Hook from every mod's yo_hooks/hooks.json (this jar
