@@ -47,6 +47,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
@@ -495,6 +497,32 @@ public final class TestCompat {
     /** A dye's colour as {@code 0xFFRRGGBB}. {@code DyeColor.getTextureDiffuseColor} gives three floats before 1.20.5. */
     public static int textureDiffuseColor(DyeColor color) {
         return color.getTextureDiffuseColor();
+    }
+
+    /** The dye a stained glass block is of. {@code getColor} gives its tint from 26.4, which only the beacon reads. */
+    public static DyeColor stainedGlassColor(StainedGlassBlock glass) {
+        return glass.getColor();
+    }
+
+    /**
+     * What {@code state} drops at {@code pos}, with {@code blockEntity} in it, broken by nothing. 26.4 asks for the
+     * breaker and its tool too.
+     */
+    public static List<ItemStack> drops(BlockState state, ServerLevel level, BlockPos pos, @Nullable BlockEntity blockEntity) {
+        return Block.getDrops(state, level, pos, blockEntity);
+    }
+
+    /**
+     * Water falling straight down. From 26.4 that is flowing water of the full amount, where it was a state of its own
+     * before, {@code FlowingFluid.FALLING}.
+     */
+    public static BlockState fallingWater() {
+        return Fluids.WATER.getFlowing(8, true).createLegacyBlock();
+    }
+
+    /** Water flowing on level ground, {@code amount} of 8. 26.4 takes the amount alone. */
+    public static BlockState flowingWater(int amount) {
+        return Fluids.WATER.getFlowing(amount, false).createLegacyBlock();
     }
 
     /** Whether a mob plans a path through {@code state}. It takes the level and place before 1.20.5. */
