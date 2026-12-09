@@ -68,7 +68,7 @@ public class StainedLeadedGlassRecipe extends CustomRecipe {
             }
             Block made = input.getItem(i).getItem() instanceof BlockItem item
                     && item.getBlock() instanceof StainedGlassBlock glass && !(glass instanceof StainedLeadedGlassBlock)
-                    ? leadedGlassOf(glass.getColor()) : null;
+                    ? leadedGlassOf(LeadedGlassDyes.colorOf(glass)) : null;
             if (made == null || (result != null && made != result)) {
                 return null;
             }

@@ -1,0 +1,19 @@
+{
+  "name": "Dyed leaded glass pane recipes show their colour in the stonecutter",
+  "gamemode": "creative",
+  "steps": [
+    { "setblock": [0, 0, 0], "block": "minecraft:stonecutter" },
+    { "command": "give @p theleadage:leaded_glass_pane[theleadage:leaded_glass_config={frame:\"plain\",colors:[\"red\"]}] 4" },
+    { "expect": "inventory", "has": "theleadage:leaded_glass_pane", "count": 4 },
+    { "use": [0, 0, 0], "face": "north" },
+    { "expect": "screen", "class": "StonecutterScreen" },
+    { "click": 29 },
+    { "click": 0 },
+    { "expect": "slot", "slot": 0, "is": "theleadage:leaded_glass_pane" },
+    { "wait": 5 },
+    { "hover": [185, 97] },
+    { "expect": "tooltip", "line": "Red" },
+    { "expect": "tooltip", "lacks": "Clear" },
+    { "screenshot": "dyed-pane-recipe-tooltip" }
+  ]
+}

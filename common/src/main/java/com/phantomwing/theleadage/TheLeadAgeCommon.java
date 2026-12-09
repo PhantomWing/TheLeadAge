@@ -52,7 +52,7 @@ public final class TheLeadAgeCommon {
         ModCreativeModeTab.register();
         VanillaTabs.register();       // each item beside its vanilla counterpart in vanilla's tabs too
         LeadWeightTransforms.register(); // datapack loader for heavy-weight impact block transforms
-        ModDispenserBehaviors.register(); // dispensers set a Lead Weight down instead of spitting it out
+        ModDispenserBehaviors.register(); // the behaviour type that sets a Lead Weight down instead of spitting it out
 
         // Swap naturally-spawned iron armor on certain mobs for lead armor (low chance).
         MonsterArmorHandler.register();

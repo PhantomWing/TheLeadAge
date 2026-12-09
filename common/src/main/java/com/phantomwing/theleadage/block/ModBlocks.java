@@ -15,7 +15,7 @@ import com.phantomwing.theleadage.block.custom.LeadWallTorchBlock;
 import com.phantomwing.theleadage.block.custom.LeadedGlassTrapdoorBlock;
 import com.phantomwing.theleadage.block.custom.StainedLeadedGlassBlock;
 import com.phantomwing.theleadage.block.custom.LeadOreBlock;
-import com.phantomwing.theleadage.sound.ModSoundTypes;
+import com.phantomwing.theleadage.sound.ModBlockSoundSets;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -24,13 +24,13 @@ import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
@@ -85,7 +85,7 @@ public class ModBlocks {
     public static final RegistrySupplier<Block> LEAD_BLOCK = register("lead_block", () ->
             new Block(copyOf(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY)
                     .pushReaction(PushReaction.IMMOVEABLE).strength(LEAD_HARDNESS, LEAD_RESISTANCE)
-                    .instrument(NoteBlockInstrument.BASEDRUM).sound(ModSoundTypes.LEAD)));
+                    .instrument(NoteBlockInstrument.BASEDRUM).sound(ModBlockSoundSets.LEAD)));
 
     // Decorative lead blocks (no oxidation). Order matches the creative tab.
     public static final RegistrySupplier<Block> CUT_LEAD = registerLeadBlock("cut_lead");
@@ -120,7 +120,7 @@ public class ModBlocks {
     // solid lead strength.
     public static final RegistrySupplier<Block> LEAD_BULB = register("lead_bulb", () ->
             new LeadBulbBlock(copyOf(Blocks.COPPER_BULB.weathering().unaffected())
-                    .mapColor(MapColor.COLOR_GRAY).sound(ModSoundTypes.LEAD_BULB)
+                    .mapColor(MapColor.COLOR_GRAY).sound(ModBlockSoundSets.LEAD_BULB)
                     .strength(LEAD_HARDNESS, LEAD_RESISTANCE).instrument(NoteBlockInstrument.BASEDRUM)));
 
     // Lead Pressure Plate: the weighted plate pressed by mobs alone, one signal level each (see
@@ -135,7 +135,7 @@ public class ModBlocks {
     // came, not shattered, so it uses the heavy LEAD sound and a lead-gray map colour.
     public static final RegistrySupplier<Block> LEADED_GLASS = register("leaded_glass", () ->
             new LeadedGlassBlock(copyOf(Blocks.GLASS).requiresCorrectToolForDrops()
-                    .sound(ModSoundTypes.LEAD).mapColor(MapColor.COLOR_GRAY)
+                    .sound(ModBlockSoundSets.LEAD).mapColor(MapColor.COLOR_GRAY)
                     .explosionResistance(LEADED_GLASS_RESISTANCE)));
 
     // Leaded glass panes — one static block per came type (LeadedGlassPaneBlock.CameType). Colours
@@ -167,7 +167,7 @@ public class ModBlocks {
         // rain render through it. Forcing solid keeps every orientation in the heightmap (vanilla panes
         // are wall-only, so they never hit this) without changing the actual (thin) collision shape.
         return copyOf(Blocks.GLASS).requiresCorrectToolForDrops()
-                .noOcclusion().forceSolidOn().sound(ModSoundTypes.LEAD).mapColor(MapColor.COLOR_GRAY)
+                .noOcclusion().forceSolidOn().sound(ModBlockSoundSets.LEAD).mapColor(MapColor.COLOR_GRAY)
                 .explosionResistance(LEADED_GLASS_RESISTANCE);
     }
 
@@ -193,13 +193,13 @@ public class ModBlocks {
     public static final RegistrySupplier<Block> LEADED_GLASS_DOOR = register("leaded_glass_door", () ->
             new LeadedGlassDoorBlock(ModBlockSetTypes.LEADED_GLASS,
                     leadProps(copyOf(Blocks.IRON_DOOR)).noOcclusion()
-                            .sound(SoundType.COPPER).strength(LEADED_GLASS_HARDNESS, LEADED_GLASS_RESISTANCE)));
+                            .sound(BlockSoundSets.COPPER).strength(LEADED_GLASS_HARDNESS, LEADED_GLASS_RESISTANCE)));
 
     // A lead trapdoor whose flap is a configurable leaded glass pane. See LeadedGlassTrapdoorBlock.
     public static final RegistrySupplier<Block> LEADED_GLASS_TRAPDOOR = register("leaded_glass_trapdoor", () ->
             new LeadedGlassTrapdoorBlock(ModBlockSetTypes.LEADED_GLASS,
                     leadProps(copyOf(Blocks.IRON_TRAPDOOR)).noOcclusion()
-                            .sound(SoundType.COPPER).strength(LEADED_GLASS_HARDNESS, LEADED_GLASS_RESISTANCE)));
+                            .sound(BlockSoundSets.COPPER).strength(LEADED_GLASS_HARDNESS, LEADED_GLASS_RESISTANCE)));
 
     // Lead Weight: an 8³ lead ball that falls like an anvil and crushes entities (combat logic in
     // LeadWeightEntity); hangs from a chain when placed under a block. A hard landing can chip it
@@ -245,7 +245,7 @@ public class ModBlocks {
     // The bars and chain keep vanilla's hardness, as copper's keep iron's though copper's blocks are softer.
     private static RegistrySupplier<RotatedPillarBlock> registerLeadChain(String name) {
         return register(name, () -> new ChainBlock(leadProps(copyOf(Blocks.IRON_CHAIN))
-                .sound(SoundType.CHAIN).strength(Blocks.IRON_CHAIN.defaultDestroyTime(), OPEN_LEAD_RESISTANCE)));
+                .sound(BlockSoundSets.CHAIN).strength(Blocks.IRON_CHAIN.defaultDestroyTime(), OPEN_LEAD_RESISTANCE)));
     }
 
     private static RegistrySupplier<IronBarsBlock> registerLeadBars(String name) {
@@ -269,7 +269,7 @@ public class ModBlocks {
     private static RegistrySupplier<Block> registerLeadGrate(String name) {
         return register(name, () -> new WaterloggedTransparentBlock(
                 leadProps(copyOf(Blocks.COPPER_GRATE.weathering().unaffected()))
-                        .sound(ModSoundTypes.LEAD_GRATE).explosionResistance(OPEN_LEAD_RESISTANCE)));
+                        .sound(ModBlockSoundSets.LEAD_GRATE).explosionResistance(OPEN_LEAD_RESISTANCE)));
     }
 
     private static RegistrySupplier<TrapDoorBlock> registerLeadTrapdoor(String name) {
@@ -285,14 +285,14 @@ public class ModBlocks {
     private static RegistrySupplier<Block> registerStainedLeadedGlass(DyeColor color) {
         return register(color.getName() + "_leaded_glass", () ->
                 new StainedLeadedGlassBlock(color, copyOf(Blocks.STAINED_GLASS.white())
-                        .mapColor(color.getMapColor()).requiresCorrectToolForDrops().sound(ModSoundTypes.LEAD)
+                        .mapColor(LeadedGlassDyes.mapColorOf(color)).requiresCorrectToolForDrops().sound(ModBlockSoundSets.LEAD)
                         .explosionResistance(LEADED_GLASS_RESISTANCE)));
     }
 
     private static RegistrySupplier<Block> registerLeadWeight(String name) {
         // All three tiers share one falling block; the tier is the block's identity. The degrade
         // chain lives in nextWeightTier, rolled on a hard landing by LeadWeightBlock#onLand.
-        return register(name, () -> new LeadWeightBlock(leadProps().noOcclusion().sound(ModSoundTypes.LEAD_WEIGHT)));
+        return register(name, () -> new LeadWeightBlock(leadProps().noOcclusion().sound(ModBlockSoundSets.LEAD_WEIGHT)));
     }
 
     /** The next tier a weight degrades to on a hard landing, or null if it should shatter (the last tier). */
@@ -331,7 +331,7 @@ public class ModBlocks {
     private static BlockBehaviour.Properties leadPropsKeepingTool(BlockBehaviour.Properties baseProps) {
         return baseProps
                 .strength(LEAD_HARDNESS, LEAD_RESISTANCE)
-                .sound(ModSoundTypes.LEAD)
+                .sound(ModBlockSoundSets.LEAD)
                 .mapColor(MapColor.COLOR_GRAY)
                 .instrument(NoteBlockInstrument.BASEDRUM);
     }

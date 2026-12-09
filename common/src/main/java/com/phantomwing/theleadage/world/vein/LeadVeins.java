@@ -196,9 +196,9 @@ public final class LeadVeins {
         return rule;
     }
 
-    /** {@code inRange} within the veins' band, and a little beyond it; {@code outside} elsewhere. Interpolated, as vanilla's are. */
+    /** {@code inRange} within the veins' band, and a little beyond it; {@code outside} elsewhere. Upscaled linearly, as vanilla's are. */
     private static DensityFunction inBand(DensityFunction y, DensityFunction inRange, float outside) {
-        return DensityFunctions.interpolated(DensityFunctions.rangeChoice(y, MIN_Y - BELOW_BAND, MAX_Y + ABOVE_BAND,
+        return DensityFunctions.linearUpscale(DensityFunctions.rangeChoice(y, MIN_Y - BELOW_BAND, MAX_Y + ABOVE_BAND,
                 inRange, DensityFunctions.constant(outside)), CELL_SIZE_XZ, CELL_SIZE_Y);
     }
 

@@ -1,9 +1,7 @@
 package com.phantomwing.theleadage.platform;
 
 import dev.architectury.injectables.annotations.ExpectPlatform;
-import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -67,19 +65,18 @@ public final class KnifePlatform {
      * Mirrors how FD builds its knives in its {@code ModItems} (verified against FDR 1.21.5-3.2.5),
      * with this mod's slower swing.
      *
-     * <p>Only called from the FD-loaded branch. Like vanilla's {@code Properties#sword}, this
-     * resolves block tags through the bootstrap lookup, so it must run during registration.</p>
+     * <p>Only called from the FD-loaded branch. Like vanilla's tools from 26.4, the tool rules are a delayed
+     * component, which resolves its block tags once the registries have loaded.</p>
      */
     public static Item.Properties applyKnifeProperties(Item.Properties properties, ToolMaterial material) {
-        HolderGetter<Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
         return properties
                 .durability(material.durability())
                 .repairable(material.repairItems())
                 .enchantable(material.enchantmentValue())
                 .attributes(knifeAttributes(material))
-                .component(DataComponents.TOOL, new Tool(List.of(
-                        Tool.Rule.deniesDrops(blocks.getOrThrow(material.incorrectBlocksForDrops())),
-                        Tool.Rule.minesAndDrops(blocks.getOrThrow(MINEABLE_WITH_KNIFE), material.speed())),
+                .delayedComponent(DataComponents.TOOL, registries -> new Tool(List.of(
+                        Tool.Rule.deniesDrops(registries.getOrThrow(material.incorrectBlocksForDrops())),
+                        Tool.Rule.minesAndDrops(registries.getOrThrow(MINEABLE_WITH_KNIFE), material.speed())),
                         1.0f, 1, false))
                 .component(DataComponents.WEAPON, new Weapon(2));
     }

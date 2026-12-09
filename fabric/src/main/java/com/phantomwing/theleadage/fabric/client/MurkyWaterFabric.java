@@ -2,7 +2,8 @@ package com.phantomwing.theleadage.fabric.client;
 
 import com.phantomwing.theleadage.client.LeadWaterParticles;
 import com.phantomwing.theleadage.client.MurkyWater;
-import net.minecraft.client.renderer.texture.atlas.SpriteSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 
 /**
  * Fabric's side of the murkier textures contaminated water is drawn with ({@link MurkyWater}): their sprite source,
@@ -20,7 +21,7 @@ public final class MurkyWaterFabric {
 
     public static void register() {
         // 1.21.5: a sprite source type is its codec, in vanilla's late-bound id mapper.
-        SpriteSources.ID_MAPPER.put(MurkyWater.TYPE_ID, MurkyWater.CODEC);
-        SpriteSources.ID_MAPPER.put(LeadWaterParticles.TYPE_ID, LeadWaterParticles.CODEC);
+        Registry.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, MurkyWater.TYPE_ID, MurkyWater.CODEC);
+        Registry.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, LeadWaterParticles.TYPE_ID, LeadWaterParticles.CODEC);
     }
 }

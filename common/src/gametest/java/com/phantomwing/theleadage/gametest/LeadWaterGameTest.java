@@ -15,7 +15,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -24,6 +23,8 @@ import java.util.List;
 import static com.phantomwing.theleadage.gametest.TestCompat.COD;
 import static com.phantomwing.theleadage.gametest.TestCompat.DROWNED;
 import static com.phantomwing.theleadage.gametest.TestCompat.fail;
+import static com.phantomwing.theleadage.gametest.TestCompat.fallingWater;
+import static com.phantomwing.theleadage.gametest.TestCompat.flowingWater;
 
 /**
  * Game tests for the water raw lead contaminates: it doesn't reach the water under the lead, never goes upstream, a
@@ -33,7 +34,7 @@ import static com.phantomwing.theleadage.gametest.TestCompat.fail;
  * {@link GameTests}.
  */
 public final class LeadWaterGameTest {
-    private static final BlockState FALLING_WATER = Fluids.WATER.getFlowing(8, true).createLegacyBlock();
+    private static final BlockState FALLING_WATER = fallingWater();
 
     private LeadWaterGameTest() {
     }
@@ -293,7 +294,7 @@ public final class LeadWaterGameTest {
     }
 
     private static BlockState flowing(int amount) {
-        return Fluids.WATER.getFlowing(amount, false).createLegacyBlock();
+        return flowingWater(amount);
     }
 
     private static void clear(GameTestHelper helper, BlockPos... at) {

@@ -1,5 +1,6 @@
 package com.phantomwing.theleadage.client;
 
+import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
 import com.phantomwing.theleadage.block.ModBlocks;
 import com.phantomwing.theleadage.block.custom.LeadedGlassPaneBlock;
 import com.phantomwing.theleadage.block.entity.LeadedGlassPanelBlockEntity;
@@ -74,10 +75,10 @@ public final class ModColorHandlers {
 
     /** The dye of a dyed leaded glass block; the came, outside the tint index, stays untinted. */
     private static final BlockTintSource STAINED_GLASS_TINT = state ->
-            state.getBlock() instanceof StainedGlassBlock glass ? tintOf(glass.getColor()) : NO_TINT;
+            state.getBlock() instanceof StainedGlassBlock glass ? tintOf(LeadedGlassDyes.colorOf(glass)) : NO_TINT;
 
     private static int tintOf(@Nullable DyeColor dye) {
-        return dye == null ? NO_TINT : 0xFF000000 | dye.getTextureDiffuseColor();
+        return dye == null ? NO_TINT : 0xFF000000 | LeadedGlassDyes.tintOf(dye);
     }
 
     /**

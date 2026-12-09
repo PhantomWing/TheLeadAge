@@ -43,6 +43,7 @@ import static com.phantomwing.theleadage.gametest.TestCompat.fail;
 import static com.phantomwing.theleadage.gametest.TestCompat.isSameItemSameComponents;
 import static com.phantomwing.theleadage.gametest.TestCompat.matches;
 import static com.phantomwing.theleadage.gametest.TestCompat.orThrow;
+import static com.phantomwing.theleadage.gametest.TestCompat.stainedGlassColor;
 import static com.phantomwing.theleadage.gametest.TestCompat.recipeFor;
 
 /**
@@ -205,7 +206,7 @@ public final class DyedLeadedGlassGameTest {
     public static void shatteredGlassIsItsColour(GameTestHelper helper) {
         for (DyeColor color : LeadedGlassDyes.colors().stream().filter(LeadedGlassDyes::isVanilla).toList()) {
             Block shattered = LeadedGlassShatter.shatteredGlass(color).getBlock();
-            if (!(shattered instanceof StainedGlassBlock glass) || glass.getColor() != color
+            if (!(shattered instanceof StainedGlassBlock glass) || stainedGlassColor(glass) != color
                     || !BuiltInRegistries.BLOCK.getKey(shattered).getNamespace().equals("minecraft")) {
                 fail(helper, color.getName() + " leaded glass shatters into " + shattered);
                 return;

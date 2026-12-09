@@ -2,6 +2,7 @@ package com.phantomwing.theleadage.gametest;
 
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.util.CommonColors;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.resources.Identifier;
@@ -14,11 +15,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.ChunkTerrainBuilder;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.chunk.PalettedContainerFactory;
-import net.minecraft.world.level.chunk.ProtoChunk;
-import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.levelgen.NoiseSettings;
+import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
+import net.minecraft.world.level.levelgen.material.MaterialRuleContext;
+import net.minecraft.world.level.levelgen.material.rule.RuleEvaluator;
+import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.material.Fluids;
+import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
+import com.phantomwing.theleadage.world.vein.LeadVeinHolder;
+import java.lang.reflect.Field;
+import java.util.Set;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
@@ -197,7 +205,7 @@ public final class TestCompat {
         entity.saveWithoutId(saved);
         T copy = (T) entity.getType().create(entity.level(), EntitySpawnReason.LOAD);
         copy.load(TagValueInput.create(problems, entity.registryAccess(), saved.buildResult()));
-        if (!problems.isEmpty()) {
+        if (problems.hasAnyProblems()) {
             throw new IllegalStateException("Saving and loading " + entity + " reported: " + problems.getReport());
         }
         return copy;
@@ -257,9 +265,12 @@ public final class TestCompat {
         return level.registryAccess().lookupOrThrow(Registries.NOISE_SETTINGS).getValueOrThrow(key);
     }
 
-    /** A level's noises seeded from {@code seed}, as the level makes its own. 26.3 takes the noises first. */
+    /**
+     * A level's noises seeded from {@code seed}, as the level makes its own. 26.3 takes the noises first, and 26.4 makes a
+     * test's apart from a chunk generator's.
+     */
     public static RandomState randomState(ServerLevel level, NoiseGeneratorSettings settings, long seed) {
-        return RandomState.create(level.registryAccess().lookupOrThrow(Registries.NOISE), seed, settings);
+        return RandomState.createForTesting(level.registryAccess().lookupOrThrow(Registries.NOISE), seed, settings);
     }
 
     /** One ore vein's blocks read at single points, as its rule places them in a chunk; null where it places none. */
@@ -326,12 +337,14 @@ public final class TestCompat {
         MaterialRule overworld = settings.materialRule().value();
         MaterialRule iron = new MaterialRule.HolderHolder(level.registryAccess().lookupOrThrow(Registries.MATERIAL_RULE)
                 .getOrThrow(LeadVeins.IRON_ORE_VEIN));
-        Optional<BlockState> inOverworld = topMaterial(level, random, overworld, vein);
-        Optional<BlockState> afterIron = topMaterial(level, random, new SequenceRule(List.of(iron)), vein);
+        Optional<BlockState> inOverworld = terrainMaterial(level, random, settings, overworld, vein);
+        Optional<BlockState> afterIron = terrainMaterial(level, random, settings, new SequenceRule(List.of(iron)), vein);
         List<MaterialRule> rules = LeadVeins.withLeadVeins(overworld, random) instanceof SequenceRule(List<MaterialRule> sequence)
                 ? sequence : List.of();
         int ironAt = rules.indexOf(iron);
-        if (!inOverworld.equals(Optional.of(expected))) {
+        if (((LeadVeinHolder) (Object) level.getChunkSource().randomState()).theleadage$leadVeins() == null) {
+            return "the level's own RandomState has no lead veins bound, so its chunks are built without them";
+        } else if (!inOverworld.equals(Optional.of(expected))) {
             return "the overworld's material rule placed " + inOverworld + " at the lead vein at " + vein + ", not " + expected;
         } else if (!afterIron.equals(Optional.of(expected))) {
             return "a rule of vanilla's iron vein alone placed " + afterIron + " at " + vein + ", not the lead vein's " + expected;
@@ -343,16 +356,35 @@ public final class TestCompat {
     }
 
     /**
-     * The block the material system builds {@code rule} into at {@code pos}, as a carver asks it for the top of what it
-     * carves; empty where no rule of it places one. The chunk it reads the surface's slope from is an empty one being
-     * generated, as a carver's is: a loaded chunk has no worldgen heightmaps, which it logs as an error.
+     * The block a chunk's terrain builder makes of {@code rule} at {@code pos}, deep underground; empty where no rule of
+     * it places one. From 26.4 a chunk's terrain builder compiles the chunk's material rule as it is made, which is where
+     * the mod's {@code ChunkTerrainBuilderMixin} adds the lead veins, and it keeps the compiled rule and the context the
+     * rule reads to itself, so they are taken from it here.
      */
-    private static Optional<BlockState> topMaterial(ServerLevel level, RandomState random, MaterialRule rule, BlockPos pos) {
+    private static Optional<BlockState> terrainMaterial(ServerLevel level, RandomState random, NoiseGeneratorSettings settings,
+            MaterialRule rule, BlockPos pos) {
         Holder<Biome> plains = level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
-        ProtoChunk chunk = new ProtoChunk(ChunkPos.containing(pos), UpgradeData.EMPTY, level,
-                PalettedContainerFactory.create(level.registryAccess()), null);
-        return random.surfaceSystem().topMaterial(rule, random, WorldGenerationContext.of(level), at -> plains,
-                chunk, random.samplersWithContext(SamplerContext.EMPTY_UNCACHED), pos, false);
+        NoiseSettings noise = settings.noiseSettings();
+        ChunkPos chunk = ChunkPos.containing(pos);
+        DensityVolume volume = new DensityVolume(16, noise.height(), 16, chunk.getMinBlockX(), noise.minY(), chunk.getMinBlockZ());
+        ChunkTerrainBuilder builder = new ChunkTerrainBuilder(random, random.samplersWithContext(SamplerContext.EMPTY_UNCACHED),
+                volume, rule, (x, y, z) -> plains, Set.of(plains));
+        MaterialRuleContext context = privateField(builder, "ruleContext", MaterialRuleContext.class);
+        RuleEvaluator evaluator = privateField(builder, "ruleEvaluator", RuleEvaluator.class);
+        // Columns are built from the top down, so deep underground stone lies many blocks below and above, with no water.
+        context.updateXZ(pos.getX(), pos.getZ(), 0, 0);
+        context.updateY(64, 64, Integer.MIN_VALUE, pos.getY());
+        return Optional.ofNullable(evaluator.tryApply(pos.getX(), pos.getY(), pos.getZ()));
+    }
+
+    private static <T> T privateField(Object owner, String name, Class<T> type) {
+        try {
+            Field field = owner.getClass().getDeclaredField(name);
+            field.setAccessible(true);
+            return type.cast(field.get(owner));
+        } catch (ReflectiveOperationException exception) {
+            throw new IllegalStateException("No field " + name + " in " + owner.getClass().getName(), exception);
+        }
     }
 
     /**
@@ -594,9 +626,38 @@ public final class TestCompat {
         return ItemStack.isSameItemSameComponents(a, b);
     }
 
-    /** A dye's colour as {@code 0xFFRRGGBB}. {@code DyeColor.getTextureDiffuseColor} gives three floats before 1.20.5. */
+    /**
+     * A dye's colour as {@code 0xFFRRGGBB}. {@code DyeColor.getTextureDiffuseColor} gives three floats before 1.20.5, and
+     * from 26.4 the colours are a table, {@code CommonColors.TEXTURE_TINT_COLORS}.
+     */
     public static int textureDiffuseColor(DyeColor color) {
-        return color.getTextureDiffuseColor();
+        return CommonColors.TEXTURE_TINT_COLORS.pick(color);
+    }
+
+    /** The dye a stained glass block is of. {@code getColor} gives its tint from 26.4, which only the beacon reads. */
+    public static DyeColor stainedGlassColor(StainedGlassBlock glass) {
+        return LeadedGlassDyes.colorOf(glass);
+    }
+
+    /**
+     * What {@code state} drops at {@code pos}, with {@code blockEntity} in it, broken by nothing. 26.4 asks for the
+     * breaker and its tool too.
+     */
+    public static List<ItemStack> drops(BlockState state, ServerLevel level, BlockPos pos, @Nullable BlockEntity blockEntity) {
+        return Block.getDrops(state, level, pos, blockEntity, null, ItemStack.EMPTY);
+    }
+
+    /**
+     * Water falling straight down. From 26.4 that is flowing water of the full amount, where it was a state of its own
+     * before, {@code FlowingFluid.FALLING}.
+     */
+    public static BlockState fallingWater() {
+        return Fluids.WATER.getFlowing(8).createLegacyBlock();
+    }
+
+    /** Water flowing on level ground, {@code amount} of 8. 26.4 takes the amount alone. */
+    public static BlockState flowingWater(int amount) {
+        return Fluids.WATER.getFlowing(amount).createLegacyBlock();
     }
 
     /** Whether a mob plans a path through {@code state}. It takes the level and place before 1.20.5. */

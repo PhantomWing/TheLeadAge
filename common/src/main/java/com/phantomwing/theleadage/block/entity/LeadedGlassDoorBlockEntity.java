@@ -6,7 +6,7 @@ import com.phantomwing.theleadage.component.LeadedGlassDoorConfig;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -70,7 +70,7 @@ public class LeadedGlassDoorBlockEntity extends BlockEntity {
     // ---- Client sync (the design must reach the client for the renderer) ----
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         // 1.21.6: saveCustomOnly does the ValueOutput plumbing and runs saveAdditional for us.
         return saveCustomOnly(registries);
     }

@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.phantomwing.theleadage.block.custom.LeadedGlassPaneBlock;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
@@ -43,9 +42,9 @@ public abstract class BeaconBlockEntityMixin {
     }
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/item/DyeColor;getTextureDiffuseColor()I"))
-    private static int theleadage$paneTint(DyeColor color, Operation<Integer> original) {
+            target = "Lnet/minecraft/world/level/block/BeaconBeamBlock;getColor()I"))
+    private static int theleadage$paneTint(BeaconBeamBlock block, Operation<Integer> original) {
         Integer pane = theleadage$paneColor.get();
-        return pane != null ? pane : original.call(color);
+        return pane != null ? pane : original.call(block);
     }
 }

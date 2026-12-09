@@ -1,0 +1,9 @@
+{
+  "break_sound": "minecraft:block.metal.break",
+  "fall_sound": "minecraft:block.metal.fall",
+  "hit_sound": "minecraft:block.metal.hit",
+  "pitch": 0.45000002,
+  "place_sound": "minecraft:block.metal.place",
+  "step_sound": "minecraft:block.metal.step",
+  "volume": 1.1
+}

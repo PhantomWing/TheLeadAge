@@ -139,7 +139,7 @@ public final class LeadWaterTint {
         long now = Util.getMillis();
         float settle = Math.min(1.0F, (now - murkAt) / MURK_SETTLE);
         murkAt = now;
-        if (camera.getFluidInCamera() != FogType.WATER) {
+        if (camera.getFogType() != FogType.WATER) {
             murk = 0.0F;
             return null;
         }

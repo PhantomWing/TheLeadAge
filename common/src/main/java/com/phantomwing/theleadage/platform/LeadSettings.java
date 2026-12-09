@@ -1,7 +1,6 @@
 package com.phantomwing.theleadage.platform;
 
 import com.phantomwing.theleadage.network.LeadSettingsPayload;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -24,7 +23,7 @@ public final class LeadSettings {
     public static int waterRange(boolean clientSide) {
         LeadSettingsPayload synced = clientSide ? fromServer : null;
         // Read for every block of water a mob's path finding looks at: the one setting, not a whole payload made.
-        return synced != null ? synced.waterRange() : Mth.clamp(CommonConfig.leadWaterRange(), 0, MAX_WATER_RANGE);
+        return synced != null ? synced.waterRange() : Math.clamp(CommonConfig.leadWaterRange(), 0, MAX_WATER_RANGE);
     }
 
     /** Whether a campfire over raw lead gives off fumes. */
@@ -41,7 +40,7 @@ public final class LeadSettings {
 
     /** These settings as this side's config has them: what a server sends. */
     public static LeadSettingsPayload ofConfig() {
-        return new LeadSettingsPayload(Mth.clamp(CommonConfig.leadWaterRange(), 0, MAX_WATER_RANGE),
+        return new LeadSettingsPayload(Math.clamp(CommonConfig.leadWaterRange(), 0, MAX_WATER_RANGE),
                 CommonConfig.campfireLeadFumes(), CommonConfig.rawLeadContact());
     }
 

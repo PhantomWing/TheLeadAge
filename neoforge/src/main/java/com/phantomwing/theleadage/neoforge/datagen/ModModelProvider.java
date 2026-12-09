@@ -6,8 +6,8 @@ import com.google.gson.JsonObject;
 import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.armor.ModTrimMaterials;
 import com.phantomwing.theleadage.block.ModBlocks;
+import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
 import com.phantomwing.theleadage.block.custom.LeadedGlassPaneBlock;
-import com.phantomwing.theleadage.client.LeadedGlassItemModels;
 import com.phantomwing.theleadage.client.LeadedGlassPaneItemSpecialRenderer;
 import com.phantomwing.theleadage.client.LeadedGlassTrapdoorSpecialRenderer;
 import com.phantomwing.theleadage.item.ModItems;
@@ -57,8 +57,6 @@ import java.util.List;
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
         super(output, TheLeadAge.MOD_ID);
-        // This datagen JVM must know the custom ids to serialize the items/ definitions.
-        LeadedGlassItemModels.registerTypes();
     }
 
     private static final Identifier STAINED_LEADED_GLASS = TheLeadAge.resourceLocation("block/stained_leaded_glass");
@@ -81,7 +79,7 @@ public class ModModelProvider extends ModelProvider {
             variants.add("", variant(STAINED_LEADED_GLASS.toString(), null, null));
             variants(bmg, glass, variants);
             img.itemModelOutput.accept(glass.asItem(), ItemModelUtils.tintedModel(STAINED_LEADED_GLASS,
-                    ItemModelUtils.constantTint(ARGB.opaque(color.getTextureDiffuseColor()))));
+                    ItemModelUtils.constantTint(ARGB.opaque(LeadedGlassDyes.tintOf(color)))));
         }
 
         // ---------- Families ----------

@@ -8,6 +8,7 @@ import com.phantomwing.theleadage.platform.CommonConfig;
 import com.phantomwing.theleadage.gametest.TestCompat;
 import com.phantomwing.theleadage.world.vein.LeadVeins;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -60,7 +61,7 @@ public final class LeadVeinCommand {
 
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("leadvein").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+        event.getDispatcher().register(Commands.literal("leadvein").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("survey").executes(context -> survey(context.getSource())))
                 .then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .executes(context -> copy(context.getSource(), BlockPosArgument.getBlockPos(context, "pos"), View.WHOLE))

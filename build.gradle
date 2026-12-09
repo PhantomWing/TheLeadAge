@@ -32,15 +32,15 @@ ext.latestChangelog = {
 // Single source of truth for the manifest substitutions. Derives each dependency range in the
 // loader's required FORMAT from the canonical versions in gradle.properties, so fabric.mod.json
 // and neoforge.mods.toml never hold a hardcoded range that can drift on a port.
-//   Fabric predicate format: ">=26.3 <26.3.1"   NeoForge maven range: "[26.3,26.3.1)"
+//   Fabric predicate format: ">=26.4 <26.4.1"   NeoForge maven range: "[26.4,26.4.1)"
 ext.manifestProps = { ->
     def mc = rootProject.minecraft_version                          // build target = highest supported
     def p = mc.tokenize('.')
-    // A 2-segment version (26.3) has no patch component; treat it as 0 so the bump still works.
+    // A 2-segment version (26.4) has no patch component; treat it as 0 so the bump still works.
     def mcPatch = (p.size() > 2 ? p[2] as int : 0)
-    def mcNext = "${p[0]}.${p[1]}.${mcPatch + 1}".toString()   // 26.3 -> 26.3.1 (exclusive upper)
+    def mcNext = "${p[0]}.${p[1]}.${mcPatch + 1}".toString()   // 26.4 -> 26.4.1 (exclusive upper)
     // Floor = LOWEST supported game version, which differs from the build target whenever the
-    // mod spans a compatible run of versions. On this branch it does not: 26.3 stands alone.
+    // mod spans a compatible run of versions. On this branch it does not: 26.4 stands alone.
     def mcFloor = rootProject.supported_minecraft_versions.tokenize(' ,').first()
     // major.minor of a version, ignoring any +build / -qualifier suffix.
     def mm = { String v -> def q = v.takeWhile { it != '+' && it != '-' }.tokenize('.'); "${q[0]}.${q[1]}".toString() }
@@ -86,7 +86,7 @@ subprojects {
     loom {
         silentMojangMappingsLicense()
 
-        // Two JVM arguments from Mojang's 26.3 version manifest that Loom doesn't pass to dev runs (the portal
+        // Two JVM arguments from Mojang's 26.3 and 26.4 version manifests that Loom doesn't pass to dev runs (the portal
         // adds them to its runs too). Without StackShadowPages=32 the client died natively on Windows in about
         // 4 of 10 starts while compiling shaders; the export puts LWJGL on its production memory backend.
         runs {

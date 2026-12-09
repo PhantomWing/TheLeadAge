@@ -21,6 +21,7 @@ def playingOnServer = gradle.startParameter.initScripts.any {
     it.name.endsWith('.server.gradle') || (it.name.endsWith('.gradle') && it.isFile() && it.text.contains('--quickPlayMultiplayer'))
 }
 def enabled = { String name -> (project.findProperty(name) ?: rootProject.property(name)).toString().toBoolean() }
+def loadJei = enabled('enable_jei')
 def loadHooks = enabled('enable_grappling_hooks')
 def loadFarmersDelight = enabled('enable_farmers_delight')
 def loadCreateFly = !playingOnServer && enabled('enable_create_fly')
@@ -72,9 +73,9 @@ tasks.named('test') {
     failOnNoDiscoveredTests = false
 }
 
-// 26.3: the recipe-viewer plugin is live on JEI. The Lead Knife compiles against Farmer's Delight
-// Refabricated. EMI still has nothing past 1.21.1. See the port notes in gradle.properties.
-logger.lifecycle("[TheLeadAge] (fabric) 26.3 branch: JEI compat; no EMI. Farmer's Delight: ${loadFarmersDelight}, Grappling Hooks: ${loadHooks}, Create Fly: ${loadCreateFly}")
+// The recipe-viewer plugin is JEI's, compiled against its 26.3 API until JEI has a 26.4 build (enable_jei is off
+// till then). The Lead Knife compiles against Farmer's Delight Refabricated. EMI still has nothing past 1.21.1.
+logger.lifecycle("[TheLeadAge] (fabric) 26.4 branch: JEI compat; no EMI. Farmer's Delight: ${loadFarmersDelight}, Grappling Hooks: ${loadHooks}, Create Fly: ${loadCreateFly}")
 
 configurations {
     common
@@ -116,8 +117,8 @@ dependencies {
     // key mappings as it starts, Create Fly's KeyMappingMixin registers Ponder's key inside that reset the first time it
     // runs, and the client died with a ConcurrentModificationException in KeyMapping.resetMapping, now and then, with
     // JEI 31.10 and 31.23 alike. REI shows the recipes there instead, Create Fly's through its own plugin.
-    if (!runningGameTest && !loadCreateFly) {
-        localRuntime "mezz.jei:jei-${rootProject.minecraft_version}-fabric:${rootProject.jei_version}"
+    if (loadJei && !runningGameTest && !loadCreateFly) {
+        localRuntime "mezz.jei:jei-${rootProject.jei_minecraft_version}-fabric:${rootProject.jei_version}"
     }
     if (!runningGameTest && loadCreateFly) {
         localRuntime("maven.modrinth:rei:${rootProject.rei_fabric_version}")
@@ -136,7 +137,7 @@ dependencies {
         localRuntime("maven.modrinth:create-fly:${rootProject.create_fly_version}")
     }
 
-    // NOTE (26.3 branch): no other dev-runtime niceties. AppleSkin stays out; it is dev-only and
+    // NOTE (26.4 branch): no other dev-runtime niceties. AppleSkin stays out; it is dev-only and
     // was dropped back on the 1.21.4 line.
 }
 

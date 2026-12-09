@@ -7,6 +7,7 @@ import com.phantomwing.theleadage.component.ModDataComponents;
 import com.phantomwing.theleadage.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -40,7 +41,7 @@ public final class LeadedGlassColors {
             Map<Item, Integer> built = new HashMap<>();
             built.put(ModBlocks.LEADED_GLASS.get().asItem(), LeadedGlassConfig.CLEAR);
             for (Block block : ModBlocks.stainedLeadedGlassBlocks()) {
-                built.put(block.asItem(), ((StainedGlassBlock) block).getColor().getId());
+                built.put(block.asItem(), LeadedGlassDyes.colorOf((StainedGlassBlock) block).getId());
             }
             blockMap = built;
         }
@@ -54,7 +55,7 @@ public final class LeadedGlassColors {
             built.put(Items.GLASS_PANE, LeadedGlassConfig.CLEAR);
             for (Item item : BuiltInRegistries.ITEM) {
                 if (item instanceof BlockItem blockItem && blockItem.getBlock() instanceof StainedGlassPaneBlock pane) {
-                    built.put(item, pane.getColor().getId());
+                    built.put(item, LeadedGlassDyes.colorOf(pane).getId());
                 }
             }
             glassPaneMap = built;

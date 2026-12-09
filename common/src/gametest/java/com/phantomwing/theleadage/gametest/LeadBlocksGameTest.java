@@ -35,6 +35,7 @@ import java.util.List;
 
 import static com.phantomwing.theleadage.gametest.TestCompat.IMMOVABLE;
 import static com.phantomwing.theleadage.gametest.TestCompat.blockEntity;
+import static com.phantomwing.theleadage.gametest.TestCompat.drops;
 import static com.phantomwing.theleadage.gametest.TestCompat.fail;
 import static com.phantomwing.theleadage.gametest.TestCompat.isPathfindable;
 import static com.phantomwing.theleadage.gametest.TestCompat.leadedGlassConfig;
@@ -152,7 +153,7 @@ public final class LeadBlocksGameTest {
     /** A lead torch on a wall drops a lead torch: the copy of vanilla's wall torch carried a torch's drop on Fabric. */
     public static void leadWallTorchDropsALeadTorch(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        List<ItemStack> drops = Block.getDrops(ModBlocks.LEAD_WALL_TORCH.get().defaultBlockState(), level,
+        List<ItemStack> drops = drops(ModBlocks.LEAD_WALL_TORCH.get().defaultBlockState(), level,
                 helper.absolutePos(new BlockPos(1, 2, 1)), null);
         if (drops.size() == 1 && drops.get(0).is(ModItems.LEAD_TORCH.get())) {
             helper.succeed();
@@ -268,7 +269,7 @@ public final class LeadBlocksGameTest {
         LeadedGlassPanelBlockEntity pane = blockEntity(helper, pos, LeadedGlassPanelBlockEntity.class);
         List<Integer> red = List.of(DyeColor.RED.getId());
         pane.setColors(red);
-        List<ItemStack> drops = Block.getDrops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), pane);
+        List<ItemStack> drops = drops(helper.getBlockState(pos), helper.getLevel(), helper.absolutePos(pos), pane);
         LeadedGlassConfig config = drops.size() == 1 ? leadedGlassConfig(drops.get(0)) : null;
         if (config != null && config.colors().equals(red)) {
             helper.succeed();

@@ -33,7 +33,7 @@ dependencies {
     api "dev.architectury:architectury:${rootProject.architectury_version}"
     // JEI plugin API, compile-time only. JEI stays an optional runtime mod: the @JeiPlugin class
     // is only ever classloaded by JEI itself, so nothing breaks when JEI isn't installed.
-    compileOnly "mezz.jei:jei-${rootProject.minecraft_version}-common-api:${rootProject.jei_version}"
+    compileOnly "mezz.jei:jei-${rootProject.jei_minecraft_version}-common-api:${rootProject.jei_version}"
     // EMI still has no build past 1.21.1, so its plugin stays absent.
 }
 

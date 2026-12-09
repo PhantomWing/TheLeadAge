@@ -9,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import java.util.function.Consumer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +21,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FallingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
@@ -118,9 +117,9 @@ public class LeadWeightItem extends BlockItem {
             state = state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(cell).is(Fluids.WATER));
         }
         level.setBlock(cell, state, Block.UPDATE_ALL);
-        SoundType sound = state.getSoundType();
-        level.playSound(null, cell, sound.getPlaceSound(), SoundSource.BLOCKS,
-                (sound.getVolume() + 1.0f) / 2.0f, sound.getPitch() * 0.8f);
+        BlockSoundSet sound = state.getSounds(level);
+        sound.placeSound().ifPresent(place -> level.playSound(null, cell, place.value(), SoundSource.BLOCKS,
+                (sound.volume() + 1.0f) / 2.0f, sound.pitch() * 0.8f));
     }
 
     /**
@@ -157,7 +156,7 @@ public class LeadWeightItem extends BlockItem {
         if (horiz < NEAR_VERTICAL) {
             return look.y > 0 ? 2 : 0; // straight up / straight down
         }
-        return Mth.clamp(1 + (int) Math.round(look.y / horiz), 0, 2);
+        return Math.clamp(1 + Math.round(look.y / horiz), 0, 2);
     }
 
     /** The 8-way horizontal step nearest the look; a near-vertical look falls back to the body facing. */

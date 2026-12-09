@@ -2,11 +2,14 @@ package com.phantomwing.theleadage.block.custom;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.StainedGlassBlock;
+import net.minecraft.world.level.block.StainedGlassPaneBlock;
+import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -90,13 +93,40 @@ public final class LeadedGlassDyes {
             Map<DyeColor, Block> found = new EnumMap<>(DyeColor.class);
             for (Block block : BuiltInRegistries.BLOCK) {
                 if (block instanceof StainedGlassBlock glass && !(block instanceof StainedLeadedGlassBlock)
-                        && (isFromVanilla(BuiltInRegistries.BLOCK.getKey(block).getNamespace()) || !found.containsKey(glass.getColor()))) {
-                    found.put(glass.getColor(), block);
+                        && (isFromVanilla(BuiltInRegistries.BLOCK.getKey(block).getNamespace()) || !found.containsKey(colorOf(glass)))) {
+                    found.put(colorOf(glass), block);
                 }
             }
             stainedGlass = found;
         }
         return stainedGlass.get(color);
+    }
+
+    /**
+     * The colour of a stained glass block, a dye mod's too. From 26.4 its {@code getColor} is the beam's colour, so the
+     * dye is read from the field, which the access widener opens.
+     */
+    public static DyeColor colorOf(StainedGlassBlock glass) {
+        return glass.color;
+    }
+
+    /** The colour of a stained glass pane, a dye mod's too. */
+    public static DyeColor colorOf(StainedGlassPaneBlock pane) {
+        return pane.color;
+    }
+
+    /**
+     * The tint a dye gives glass, opaque: vanilla's {@code CommonColors.TEXTURE_TINT_COLORS}, what
+     * {@code DyeColor.getTextureDiffuseColor} was before 26.4. Those tables list vanilla's sixteen alone, where a colour
+     * carried its own before, so a dye mod's colour is white.
+     */
+    public static int tintOf(DyeColor color) {
+        return CommonColors.TEXTURE_TINT_COLORS.pick(isVanilla(color) ? color : DyeColor.WHITE);
+    }
+
+    /** The map colour of a dye, vanilla's {@code MapColor.DYE_TO_DEFAULT_COLOR}; a dye mod's colour is white's. */
+    public static MapColor mapColorOf(DyeColor color) {
+        return MapColor.DYE_TO_DEFAULT_COLOR.pick(isVanilla(color) ? color : DyeColor.WHITE);
     }
 
     private static boolean isFromVanilla(String namespace) {

@@ -1,5 +1,6 @@
 package com.phantomwing.theleadage.client;
 
+import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
 import com.phantomwing.theleadage.block.custom.LeadedGlassPlacement;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.QuadInstance;
@@ -139,7 +140,7 @@ public final class LeadedGlassSurface {
             return 0xFFFFFF;
         }
         DyeColor dye = config.colorAt(tintIndex);
-        return dye == null ? 0xFFFFFF : dye.getTextureDiffuseColor();
+        return dye == null ? 0xFFFFFF : LeadedGlassDyes.tintOf(dye);
     }
 
     /** The pane block state matching this design: came type → block + orientation, colours → clear bits. */

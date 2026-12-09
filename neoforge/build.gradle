@@ -31,10 +31,11 @@ def playingOnServer = gradle.startParameter.initScripts.any {
     it.name.endsWith('.server.gradle') || (it.name.endsWith('.gradle') && it.isFile() && it.text.contains('--quickPlayMultiplayer'))
 }
 def loadHooks = !playingOnServer && (project.findProperty('enable_grappling_hooks') ?: rootProject.enable_grappling_hooks).toString().toBoolean()
+def loadJei = (project.findProperty('enable_jei') ?: rootProject.enable_jei).toString().toBoolean()
 
-// 26.3: JEI publishes for both loaders. NeoForge's Create, FD-NeoForge and EMI still have no build; Fabric's Create
-// Fly does, and gets its recipes from this loader's datagen. See the port notes in gradle.properties.
-logger.lifecycle("[TheLeadAge] (neoforge) 26.3 branch: JEI kept; no Create/FD-NeoForge/EMI compat")
+// 26.4: JEI has no build yet, so it's off (enable_jei). NeoForge's Create, FD-NeoForge and EMI have none either; Fabric's
+// Create Fly gets its recipes from this loader's datagen. See the port notes in gradle.properties.
+logger.lifecycle("[TheLeadAge] (neoforge) 26.4 branch: JEI off until it publishes; no Create/FD-NeoForge/EMI compat")
 
 loom {
     accessWidenerPath = project(':common').loom.accessWidenerPath
@@ -142,8 +143,8 @@ dependencies {
     shadowCommon(project(path: ':common', configuration: 'transformProductionNeoForge')) { transitive false }
 
     // JEI, dev runtime only, so the plugin can actually be exercised in runClient.
-    if (!runningGameTest && !runningDataGen) {
-        localRuntime "mezz.jei:jei-${rootProject.minecraft_version}-neoforge:${rootProject.jei_version}"
+    if (loadJei && !runningGameTest && !runningDataGen) {
+        localRuntime "mezz.jei:jei-${rootProject.jei_minecraft_version}-neoforge:${rootProject.jei_version}"
     }
 
     // Yori3o's Grappling Hooks, which reads the Lead Grappling Hook from every mod's yo_hooks/hooks.json, and the YACL
@@ -153,7 +154,7 @@ dependencies {
         localRuntime("maven.modrinth:yacl:${rootProject.yacl_neoforge_version}")
     }
 
-    // NOTE (26.3 branch): no other dev-runtime niceties. AppleSkin stays out; it is dev-only and
+    // NOTE (26.4 branch): no other dev-runtime niceties. AppleSkin stays out; it is dev-only and
     // was dropped back on the 1.21.4 line.
 }
 

@@ -16,7 +16,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
@@ -26,7 +25,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
@@ -125,7 +123,7 @@ public final class LeadWater {
 
     /** {@code fluid}, water, as a {@link Leak} keeps it: its amount, a source's 8, and whether it falls. */
     private static byte flowOf(FluidState fluid) {
-        boolean falling = !fluid.isSource() && fluid.hasProperty(FlowingFluid.FALLING) && fluid.getValue(FlowingFluid.FALLING);
+        boolean falling = fluid.isFalling();
         return (byte) (fluid.getAmount() | (falling ? FALLING : 0));
     }
 
@@ -708,7 +706,7 @@ public final class LeadWater {
          * past it, a step of the murky textures a block. Spread over that many blocks, clean water and fouled meet without a seam.
          */
         private float falloff(int length) {
-            return Mth.clamp((range + FADE_PAST + 1 - length) * TINT_STEP, 0.0F, 1.0F);
+            return Math.clamp((range + FADE_PAST + 1 - length) * TINT_STEP, 0.0F, 1.0F);
         }
 
         /** How thick the murk is seen from inside the water at {@code water}, {@code step} steps into the spreading. */

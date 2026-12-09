@@ -183,7 +183,7 @@ public final class DyedLeadedGlassPack extends AbstractPackMetadataResources imp
     /** The shared model, tinted by a constant of the dye's colour, as {@code ModModelProvider} writes it. */
     private static JsonObject itemModel(String color) {
         JsonObject tint = object("type", "minecraft:constant");
-        tint.addProperty("value", ARGB.opaque(DyeColor.byName(color, DyeColor.WHITE).getTextureDiffuseColor()));
+        tint.addProperty("value", ARGB.opaque(LeadedGlassDyes.tintOf(DyeColor.byName(color, DyeColor.WHITE))));
         JsonArray tints = new JsonArray();
         tints.add(tint);
         JsonObject model = object("type", "minecraft:model");

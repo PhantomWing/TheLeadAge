@@ -27,7 +27,7 @@ import net.minecraft.world.level.block.ChainBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -93,7 +93,7 @@ public class LeadWeightBlock extends FallingBlock implements SimpleWaterloggedBl
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -168,7 +168,7 @@ public class LeadWeightBlock extends FallingBlock implements SimpleWaterloggedBl
 
     /** Snap the chain: the weight falls if nothing solid holds it up, otherwise it just settles in place. */
     private static void detach(Level level, BlockPos pos, BlockState state, Player owner) {
-        level.playSound(null, pos, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 1.0f, 0.8f);
+        SoundEvents.CHAIN.breakSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0f, 0.8f));
         BlockState detached = state.setValue(HANGING, false);
         BlockState below = level.getBlockState(pos.below());
         // Drop if there's nothing under it — or if the thing under it is itself a lead weight, which is no
@@ -192,9 +192,9 @@ public class LeadWeightBlock extends FallingBlock implements SimpleWaterloggedBl
         // smash so it always lands as a heavy "thud" rather than a metallic clank. Both scale
         // with the drop, so a short fall is a soft tap and a long one a full slam.
         if (!surface.isAir()) {
-            SoundType surfaceSound = surface.getSoundType();
-            level.playSound(null, pos, surfaceSound.getPlaceSound(), SoundSource.BLOCKS,
-                    surfaceSound.getVolume() * 1.2f * thud, surfaceSound.getPitch() * 0.75f);
+            BlockSoundSet surfaceSound = surface.getSounds(level);
+            surfaceSound.placeSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS,
+                    surfaceSound.volume() * 1.2f * thud, surfaceSound.pitch() * 0.75f));
         }
         level.playSound(null, pos, ModSounds.LEAD_WEIGHT_LAND.get(), SoundSource.BLOCKS, thud, 0.9f);
 
@@ -278,14 +278,14 @@ public class LeadWeightBlock extends FallingBlock implements SimpleWaterloggedBl
         if (fallDistance <= BREAK_FALL_MIN) {
             return 0.0;
         }
-        double t = Mth.clamp((fallDistance - BREAK_FALL_MIN) / (BREAK_FALL_MAX - BREAK_FALL_MIN), 0.0, 1.0);
+        double t = Math.clamp((fallDistance - BREAK_FALL_MIN) / (BREAK_FALL_MAX - BREAK_FALL_MIN), 0.0, 1.0);
         return t * BREAK_CHANCE_MAX;
     }
 
     /** Landing thud volume, ramped from a soft tap (short drop) to a full slam (long drop). */
     private static float thudVolume(FallingBlockEntity entity, BlockPos pos) {
         double fall = entity.getStartPos().getY() - pos.getY();
-        float t = (float) Mth.clamp((fall - 1.0) / (FULL_THUD_FALL - 1.0), 0.0, 1.0);
+        float t = (float) Math.clamp((fall - 1.0) / (FULL_THUD_FALL - 1.0), 0.0, 1.0);
         return Mth.lerp(t, MIN_THUD_VOLUME, MAX_THUD_VOLUME);
     }
 

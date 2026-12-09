@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -165,7 +166,7 @@ public class LeadedGlassPaneBlock extends Block implements EntityBlock, SimpleWa
 
     @Override
     protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     @Override
@@ -440,7 +441,7 @@ public class LeadedGlassPaneBlock extends Block implements EntityBlock, SimpleWa
         for (int region = 0; region < frame(state).regions(); region++) {
             DyeColor color = pane.colorAt(region);
             if (color != null) {
-                int rgb = color.getTextureDiffuseColor();
+                int rgb = LeadedGlassDyes.tintOf(color);
                 red += (rgb >> 16) & 0xFF;
                 green += (rgb >> 8) & 0xFF;
                 blue += rgb & 0xFF;
@@ -458,8 +459,8 @@ public class LeadedGlassPaneBlock extends Block implements EntityBlock, SimpleWa
 
     /** Fabric's beacon casts to this before it asks the colour, which its mixin then takes from {@link #beaconColor}. */
     @Override
-    public DyeColor getColor() {
-        return DyeColor.WHITE;
+    public int getColor() {
+        return CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
     }
 
     /** A region is clear when it has no colour (an explicit CLEAR id, or no entry at all). */

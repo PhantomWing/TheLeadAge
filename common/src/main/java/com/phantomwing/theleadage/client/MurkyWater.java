@@ -99,7 +99,7 @@ public final class MurkyWater {
             kept = new Models(model, steps, made);
             models = kept;
         }
-        return kept.steps()[Mth.clamp(Mth.ceil(strength * STEPS), 1, STEPS) - 1];
+        return kept.steps()[Math.clamp(Mth.ceil(strength * STEPS), 1, STEPS) - 1];
     }
 
     /** Makes a copy of a fluid model with other still and flowing sprites, as the loader's FluidModel is made. */

@@ -4,10 +4,6 @@ accessWidener	v2	official
 # applies when the wearer is NOT actively swimming up.
 accessible	field	net/minecraft/world/entity/LivingEntity	jumping	Z
 
-# BlockSetType.register (private): the lead door / trapdoor need it to register the
-# lead BlockSetType (sounds).
-accessible	method	net/minecraft/world/level/block/state/properties/BlockSetType	register	(Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
-
 # Mob.goalSelector (protected): CreeperRepellent injects the lead-torch avoidance goal into
 # every creeper as it joins the level (creepers are goal-based, so there is no brain/tag hook
 # like the one soul torches use for piglins).
@@ -18,22 +14,15 @@ accessible	field	net/minecraft/world/entity/Mob	goalSelector	Lnet/minecraft/worl
 # constructor that does this is private and hardcodes EntityType.FALLING_BLOCK).
 accessible	field	net/minecraft/world/entity/item/FallingBlockEntity	blockState	Lnet/minecraft/world/level/block/state/BlockState;
 
-# BlockEntityType constructor (package-private): 1.21.2 removed BlockEntityType.Builder, so
-# ModBlockEntities constructs the types directly.
-accessible	method	net/minecraft/world/level/block/entity/BlockEntityType	<init>	(Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
-
 # ArmorMaterial.createAttributes (private): 1.21.2 bakes armor attributes onto the Properties at
 # construction, so LeadArmorItem / LeadHorseArmorItem need the material's base set to append
 # Heaviness (resp. knockback resistance) to it.
 accessible	method	net/minecraft/world/item/equipment/ArmorMaterial	createAttributes	(Lnet/minecraft/world/item/equipment/ArmorType;)Lnet/minecraft/world/item/component/ItemAttributeModifiers;
 
-# 1.21.4 item-model system: the pane + trapdoor special renderers register into this private
-# late-bound mapper (LeadedGlassItemModels). Mirrored by a `public` field entry in the NeoForge AT.
-accessible	field	net/minecraft/client/renderer/special/SpecialModelRenderers	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
-
-# SpriteSources.ID_MAPPER (private): Fabric has no API for a mod's own sprite source type, which MurkyWater makes
-# contaminated water's textures with; MurkyWaterFabric puts its codec in the mapper directly.
-accessible	field	net/minecraft/client/renderer/texture/atlas/SpriteSources	ID_MAPPER	Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
+# StainedGlassBlock.color and StainedGlassPaneBlock.color (private): from 26.4 their getColor is the beacon beam's
+# colour, and the leaded glass recipes and tints read a stained glass's dye, a dye mod's too (LeadedGlassDyes.colorOf).
+accessible	field	net/minecraft/world/level/block/StainedGlassBlock	color	Lnet/minecraft/world/item/DyeColor;
+accessible	field	net/minecraft/world/level/block/StainedGlassPaneBlock	color	Lnet/minecraft/world/item/DyeColor;
 
 # SingleQuadParticle.setSprite (protected; TextureSheetParticle's before 1.21.9): LeadWaterParticles draws splashes and
 # bubbles in contaminated water with purple copies of their textures.

@@ -15,15 +15,20 @@ import com.phantomwing.theleadage.entity.ModEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.ResourcePackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.particle.FlameParticle;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.FallingBlockRenderer;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
 
 /**
@@ -47,7 +52,9 @@ public final class TheLeadAgeFabricClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(ModParticles.LEAD_SPECK.get(), LeadSpeckParticle.Speck::new);
         ParticleProviderRegistry.getInstance().register(ModParticles.LEAD_DUST.get(), LeadSpeckParticle.Dust::new);
         ParticleProviderRegistry.getInstance().register(ModParticles.LEAD_FUMES.get(), LeadFumesParticles.Provider::new);
-        EntityRendererRegistry.register(ModEntities.LEAD_WEIGHT.get(), FallingBlockRenderer::new);
+        // 26.4: renderers are entries of vanilla's client registries, under their entity or block entity type's id.
+        EntityRendererProvider<FallingBlockEntity> weightRenderer = FallingBlockRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ModEntities.LEAD_WEIGHT.getId(), weightRenderer);
 
         // Pane tint sources (block side only - item tints are data-driven now). 26.1: one list of
         // per-region BlockTintSources per block, replacing the single tint function.
@@ -67,8 +74,10 @@ public final class TheLeadAgeFabricClient implements ClientModInitializer {
         }));
 
         // Leaded glass door + trapdoor renderers.
-        BlockEntityRendererRegistry.register(ModBlockEntities.LEADED_GLASS_DOOR.get(), LeadedGlassDoorRenderer::new);
-        BlockEntityRendererRegistry.register(ModBlockEntities.LEADED_GLASS_TRAPDOOR.get(), LeadedGlassTrapdoorRenderer::new);
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.LEADED_GLASS_DOOR.getId(),
+                renderer(LeadedGlassDoorRenderer::new));
+        Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, ModBlockEntities.LEADED_GLASS_TRAPDOOR.getId(),
+                renderer(LeadedGlassTrapdoorRenderer::new));
 
         // The Lead Grappling Hook's items/ definition names Grappling Hooks' own condition property, which fails to
         // parse, with an error in the log, wherever that mod isn't installed; so it is in a pack of its own.
@@ -79,5 +88,11 @@ public final class TheLeadAgeFabricClient implements ClientModInitializer {
                             Component.literal("The Lead Age: Lead Grappling Hook"),
                             ResourcePackActivationType.ALWAYS_ENABLED));
         }
+    }
+
+    // Gives a renderer's constructor its own types, which a provider of any block entity can't take.
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> BlockEntityRendererProvider<T, S> renderer(
+            BlockEntityRendererProvider<T, S> provider) {
+        return provider;
     }
 }

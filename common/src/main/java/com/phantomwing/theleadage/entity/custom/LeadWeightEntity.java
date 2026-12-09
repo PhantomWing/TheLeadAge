@@ -110,7 +110,7 @@ public class LeadWeightEntity extends FallingBlockEntity {
             weight.ownerUUID = owner.getUUID();
         }
         // A deep "starting to fall" whoosh so the weight is felt the moment it drops.
-        level.playSound(null, x, y, z, SoundEvents.ANVIL_FALL, SoundSource.BLOCKS, 0.9f, 0.6f);
+        SoundEvents.ANVIL.fallSound().ifPresent(sound -> level.playSound(null, x, y, z, sound, SoundSource.BLOCKS, 0.9f, 0.6f));
         return weight;
     }
 

@@ -5,6 +5,7 @@ import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.armor.ModArmorMaterials;
 import com.phantomwing.theleadage.armor.ModTrimMaterials;
 import com.phantomwing.theleadage.block.ModBlocks;
+import com.phantomwing.theleadage.dispenser.ModDispenserBehaviors;
 import com.phantomwing.theleadage.compat.ModIds;
 import com.phantomwing.theleadage.platform.KnifePlatform;
 import dev.architectury.platform.Platform;
@@ -100,11 +101,11 @@ public class ModItems {
     // weapon when aimed at open space. Stackable; the three tiers (lead_weight / chipped / damaged)
     // are distinct stackable items, each placing its own block. Heavy, so they stack to only 16.
     public static final RegistrySupplier<Item> LEAD_WEIGHT = register("lead_weight",
-            (props) -> new LeadWeightItem(ModBlocks.LEAD_WEIGHT.get(), props), blockItem().stacksTo(16));
+            (props) -> new LeadWeightItem(ModBlocks.LEAD_WEIGHT.get(), props), leadWeight());
     public static final RegistrySupplier<Item> CHIPPED_LEAD_WEIGHT = register("chipped_lead_weight",
-            (props) -> new LeadWeightItem(ModBlocks.CHIPPED_LEAD_WEIGHT.get(), props), blockItem().stacksTo(16));
+            (props) -> new LeadWeightItem(ModBlocks.CHIPPED_LEAD_WEIGHT.get(), props), leadWeight());
     public static final RegistrySupplier<Item> DAMAGED_LEAD_WEIGHT = register("damaged_lead_weight",
-            (props) -> new LeadWeightItem(ModBlocks.DAMAGED_LEAD_WEIGHT.get(), props), blockItem().stacksTo(16));
+            (props) -> new LeadWeightItem(ModBlocks.DAMAGED_LEAD_WEIGHT.get(), props), leadWeight());
 
     public static final RegistrySupplier<Item> LEAD_CHAIN = registerBlock("lead_chain", ModBlocks.LEAD_CHAIN);
     public static final RegistrySupplier<Item> LEAD_BARS = registerBlock("lead_bars", ModBlocks.LEAD_BARS);
@@ -217,6 +218,11 @@ public class ModItems {
      */
     public static Item.Properties blockItem() {
         return baseItem().useBlockDescriptionPrefix();
+    }
+
+    /** A Lead Weight: a dispenser sets it down rather than spitting it out ({@link ModDispenserBehaviors}). */
+    private static Item.Properties leadWeight() {
+        return blockItem().stacksTo(16).dispensed(ModDispenserBehaviors.LEAD_WEIGHT);
     }
 
     // Lead swings very slowly (attack speed ~0.6/s) — the heavy, high-damage half of

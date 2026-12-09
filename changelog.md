@@ -12,6 +12,7 @@
 - Added the Lead Sword and Lead Axe to the `c:tools/melee_weapon` tag and the Lead Pickaxe to `c:tools/mining_tool`, as NeoForge lists vanilla's
 - Added compatibility with Create Fly on Fabric
   - Pressing Lead Sheets and crushing and washing Raw Lead work as with Create
+- Ported to Minecraft 26.4
 
 ### Changes
 - Lead Bulbs, lead armor, Lead Weights and leaded glass panes now have their own subtitles
