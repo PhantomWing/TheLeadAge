@@ -73,8 +73,8 @@ tasks.named('test') {
     failOnNoDiscoveredTests = false
 }
 
-// The recipe-viewer plugin is JEI's, compiled against its 26.3 API until JEI has a 26.4 build (enable_jei is off
-// till then). The Lead Knife compiles against Farmer's Delight Refabricated. EMI still has nothing past 1.21.1.
+// The recipe-viewer plugin is live on JEI. The Lead Knife compiles against Farmer's Delight Refabricated. EMI still
+// has nothing past 1.21.1.
 logger.lifecycle("[TheLeadAge] (fabric) 26.4 branch: JEI compat; no EMI. Farmer's Delight: ${loadFarmersDelight}, Grappling Hooks: ${loadHooks}, Create Fly: ${loadCreateFly}")
 
 configurations {
