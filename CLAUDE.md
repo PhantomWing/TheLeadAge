@@ -37,17 +37,15 @@ nautilus armour from `newerGear()`, empty before 1.21.11. `smith_pools_include_l
 and trade sets from 26.1; the vein tests read the veins through `leadVeins` and their place in a chunk's generation
 through `leadVeinsOutOfPlace`, a NoiseChunk's fillers up to 26.2 and the noise settings' material rule from 26.3; on
 26.4 it builds the rule with a `ChunkTerrainBuilder`, as a chunk does, and reads the compiled rule out of it, and it
-also asks whether the level's own `RandomState` has the veins bound. 26.4 changed three calls the bodies made directly,
-so they go through `TestCompat` here: `drops` (`Block.getDrops` takes the breaker and its tool), `stainedGlassColor`
-(`StainedGlassBlock#getColor` is the beacon's tint) and `fallingWater` and `flowingWater` (`getFlowing` takes the
-amount alone; falling water is the full amount). The other lines still make those calls in the bodies until they get
-the same `TestCompat` methods, so until then the gametest folder diffs against theirs in those three files; otherwise,
-`TestCompat` aside, it diffs clean.
+also asks whether the level's own `RandomState` has the veins bound. So the gametest folder, `TestCompat` aside, diffs
+clean against every other line's.
 
 `trimPalette` reads the armour's equipment asset here, since 26.3 moved the darker palette for lead trim on lead armour
 into its `trim_overrides`. A mock player can be made at once from 26.3 (`entitiesLoadedAroundSpawn` returns true).
 `textureDiffuseColor` reads 26.4's `CommonColors.TEXTURE_TINT_COLORS`, `reloaded` asks the reporter `hasAnyProblems`,
-and `randomState` is `RandomState.createForTesting`.
+and `randomState` is `RandomState.createForTesting`. `drops` hands `Block.getDrops` no breaker and an empty tool,
+`stainedGlassColor` asks `LeadedGlassDyes.colorOf`, since `getColor` is the beacon's tint, and `fallingWater` is flowing
+water of the full amount, `getFlowing` taking the amount alone.
 
 ## This line
 
