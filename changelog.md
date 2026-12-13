@@ -19,6 +19,7 @@
 - Fixed Lead Doors dropping nothing when broken without a pickaxe
 - Fixed Lead Bars and Lead Chain breaking faster than iron's
 - Fixed the `c:armors/nautilus` tag having no name in JEI and EMI
+- Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 
 
 # 1.2.1
