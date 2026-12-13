@@ -11,12 +11,12 @@ import vectorwing.farmersdelight.common.item.KnifeItem;
  * mining tag for free.
  *
  * <p>Farmer's Delight has no NeoForge build past 1.21.1, only unofficial ports, and they don't agree
- * on {@code KnifeItem}'s constructor: jexxme's "Farmer's Delight Neoforged" takes the properties alone,
- * as Farmer's Delight Refabricated does, and BuaichiZY's "Farmer's Delight 26 Neo Ver" the tool material
- * too, which it doesn't use. Calling the one a port lacks threw {@code NoSuchMethodError} at item
- * registration and stopped the game (The Lead Age #10). So this has a constructor for each, and
- * {@link #create} calls the one the installed port has; with a port that has neither, the knife is a
- * plain item with the same knife properties.</p>
+ * on {@code KnifeItem}'s constructor: on 26.3 jexxme's "Farmer's Delight Neoforged" takes the properties
+ * alone, as Farmer's Delight Refabricated does, and BuaichiZY's "Farmer's Delight 26 Neo Ver" the tool
+ * material too, which it doesn't use. Calling the one a port lacks throws {@code NoSuchMethodError} at
+ * item registration, which stops the game. So this has a constructor for each, and {@link #create}
+ * calls the one the installed port has; with a port that has neither, the knife is a plain item with
+ * the same knife properties.</p>
  *
  * <p>This class references FD types, so it is only ever classloaded when FD is installed —
  * {@code KnifePlatformImpl} guards construction behind {@code isModLoaded("farmersdelight")} and
