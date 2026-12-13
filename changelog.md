@@ -21,6 +21,7 @@
 - Fixed Lead Bars and Lead Chain breaking faster than iron's
 - Fixed the `c:armors/nautilus` tag having no name in JEI and EMI
 - Fixed lead ores, raw lead and lead gear blasting in half of iron's time in a Blast Furnace
+- Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 
 
 # 1.2.1
