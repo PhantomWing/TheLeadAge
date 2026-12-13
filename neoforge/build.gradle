@@ -168,6 +168,11 @@ shadowJar {
     exclude 'fabric.mod.json'
     exclude 'architectury.common.json'
 
+    // The compile-only Farmer's Delight KnifeItem stub must NOT ship: LeadKnifeItem binds to the
+    // real FD class (same FQN) at runtime, and a copy of ours in the jar would shadow it for every
+    // player who has FD installed. Mirrors the same exclude on the Fabric side.
+    exclude 'vectorwing/**'
+
     configurations = [project.configurations.shadowCommon]
     archiveClassifier = 'dev-shadow'
 }
