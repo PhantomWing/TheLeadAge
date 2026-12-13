@@ -21,7 +21,7 @@ public final class KnifePlatformImpl {
         // than `new LeadKnifeItem` here: an inline `new` makes the verifier load LeadKnifeItem's
         // FD-only superclass while verifying THIS method, crashing without FD.
         if (Platform.isModLoaded(ModIds.FARMERS_DELIGHT)) {
-            return LeadKnifeItem.create(KnifePlatform.applyKnifeProperties(properties, material));
+            return LeadKnifeItem.create(KnifePlatform.applyKnifeProperties(properties, material), material);
         }
         return new Item(properties.sword(material, KnifePlatform.KNIFE_DAMAGE, KnifePlatform.KNIFE_SPEED));
     }
