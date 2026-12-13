@@ -11,6 +11,7 @@
 
 ### Fixes
 - Fixed Lead Bars and Lead Chain breaking faster than iron's
+- Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 
 
 # 1.2.1
