@@ -1,31 +1,28 @@
 package vectorwing.farmersdelight.common.item;
 
-import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.DiggerItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 
 /**
- * COMPILE-TIME STUB of Farmer's Delight Refabricated's {@code KnifeItem} — NOT the real class, and
- * excluded from the shipped jar (see {@code shadowJar { exclude 'vectorwing/**' }} in
- * {@code fabric/build.gradle}).
+ * COMPILE-TIME STUB of Farmer's Delight's {@code KnifeItem}. NOT the real class, and excluded from
+ * the shipped jar (see {@code shadowJar { exclude 'vectorwing/**' }} in {@code neoforge/build.gradle}).
  *
- * <p><b>Why it exists.</b> The Fabric
- * {@code com.phantomwing.theleadage.fabric.compat.farmersdelight.LeadKnifeItem} extends FDR's
- * {@code KnifeItem}, but the FDR jar cannot be consumed as a dependency under architectury-loom
- * 1.7.435 (FDR is built with a newer fabric-loom — newer-Loom stamp plus a ClassTweaker access widener
- * that loom 1.7 cannot parse). This stub supplies only {@code KnifeItem}'s signature, in named
- * mappings, so the subclass compiles.</p>
+ * <p><b>Why it exists.</b> {@code com.phantomwing.theleadage.neoforge.compat.farmersdelight.LeadKnifeItem}
+ * extends FD's {@code KnifeItem}, and this supplies its constructors so the subclass compiles without
+ * taking FD on as a dependency.</p>
  *
- * <p><b>Why it's safe.</b> The signature mirrors the real FDR class exactly ({@code extends DiggerItem},
- * constructor {@code (Tier, Item.Properties)}). It is stripped from the published jar, so in a real
- * instance {@code LeadKnifeItem} binds to the genuine
- * {@code vectorwing.farmersdelight.common.item.KnifeItem}. In this mod's own dev runtime the stub is
- * present but never touched — FDR is absent there, so the {@code isModLoaded("farmersdelight")} guard
- * means {@code LeadKnifeItem} is never instantiated. The constructor body below never runs.</p>
+ * <p><b>Two constructors.</b> Farmer's Delight publishes no NeoForge build past 1.21.1, and the
+ * unofficial ports needn't agree: Farmer's Delight's own took a tool tier, and on 26.3 one port has the
+ * first and another the second. A port has one of them, and {@code LeadKnifeItem.create} asks which before
+ * calling it, since calling the one it lacks throws {@code NoSuchMethodError} at item registration for
+ * players who have it installed, and never in a dev run, which has no Farmer's Delight on NeoForge.</p>
  */
-public class KnifeItem extends DiggerItem {
+public class KnifeItem extends Item {
     public KnifeItem(ToolMaterial material, Item.Properties properties) {
-        super(material, BlockTags.MINEABLE_WITH_AXE, 0.5f, -2.2f, properties);
+        super(properties);
+    }
+
+    public KnifeItem(Item.Properties properties) {
+        super(properties);
     }
 }
