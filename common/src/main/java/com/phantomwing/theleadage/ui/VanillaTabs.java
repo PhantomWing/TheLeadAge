@@ -84,7 +84,7 @@ public final class VanillaTabs {
         add(CreativeModeTabs.COMBAT, Items.IRON_HORSE_ARMOR, List.of("lead_horse_armor"));
 
         add(CreativeModeTabs.INGREDIENTS, Items.RAW_COPPER, List.of("raw_lead"));
-        add(CreativeModeTabs.INGREDIENTS, Items.IRON_NUGGET, List.of("lead_nugget"));
+        add(CreativeModeTabs.INGREDIENTS, Items.COPPER_NUGGET, List.of("lead_nugget"));
         add(CreativeModeTabs.INGREDIENTS, Items.COPPER_INGOT, List.of("lead_ingot"));
 
         // Create lists its sheets in its own tab, not vanilla's (Create Fly's on Fabric).
