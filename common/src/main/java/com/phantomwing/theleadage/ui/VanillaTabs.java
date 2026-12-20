@@ -26,6 +26,8 @@ import java.util.List;
  * stands between, and leaded glass after stained glass. The mod's own tab keeps all of them together, and an item it
  * hides - the knife without Farmer's Delight, the sheet without Create (Create Fly on Fabric), the spear without
  * Backported Spears, the gear with {@code enable_lead_gear} off - is left out here too.
+ * The Lead Grappling Hook and its head are Yori3o's Grappling Hooks' items, made from this mod's
+ * {@code yo_hooks/hooks.json} and listed in its tab, so with the gear off they are taken out of that tab instead.
  */
 public final class VanillaTabs {
     private static final List<String> BUILDING = List.of("lead_block", "chiseled_lead", "lead_grate", "cut_lead",
@@ -39,6 +41,8 @@ public final class VanillaTabs {
 
     private static final ResourceKey<CreativeModeTab> FARMERS_DELIGHT_TAB = modTab("farmersdelight", "farmersdelight");
     private static final ResourceKey<CreativeModeTab> CREATE_TAB = modTab("create", "base");
+    private static final ResourceKey<CreativeModeTab> GRAPPLING_HOOKS_TAB = modTab("yo_hooks", "grappling_hooks");
+    private static final List<String> LEAD_HOOKS = List.of("lead_grappling_hook", "lead_hook_head");
 
     private VanillaTabs() {
     }
@@ -88,6 +92,13 @@ public final class VanillaTabs {
 
         // Create (Create Fly on Fabric) lists its sheets in its own tab, not vanilla's.
         add(CREATE_TAB, List.of(create("iron_sheet")), List.of("lead_sheet"));
+
+        CreativeTabPlatform.remove(GRAPPLING_HOOKS_TAB, stack -> !CommonConfig.leadGear() && isLeadHook(stack));
+    }
+
+    private static boolean isLeadHook(ItemStack stack) {
+        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return id.getNamespace().equals("yo_hooks") && LEAD_HOOKS.contains(id.getPath());
     }
 
     private static void add(ResourceKey<CreativeModeTab> tab, ItemLike after, List<String> ids) {
