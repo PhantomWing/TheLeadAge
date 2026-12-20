@@ -11,6 +11,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 public final class CreativeTabPlatformImpl {
     /** After the default phase, so the items other mods add to a tab are there to insert after. */
@@ -23,6 +24,15 @@ public final class CreativeTabPlatformImpl {
         Event<ItemGroupEvents.ModifyEntries> event = ItemGroupEvents.modifyEntriesEvent(tab);
         event.addPhaseOrdering(Event.DEFAULT_PHASE, AFTER_MODS);
         event.register(AFTER_MODS, entries -> contents.accept((anchor, stack) -> insertAfter(entries, anchor, stack)));
+    }
+
+    public static void remove(ResourceKey<CreativeModeTab> tab, Predicate<ItemStack> hidden) {
+        Event<ItemGroupEvents.ModifyEntries> event = ItemGroupEvents.modifyEntriesEvent(tab);
+        event.addPhaseOrdering(Event.DEFAULT_PHASE, AFTER_MODS);
+        event.register(AFTER_MODS, entries -> {
+            entries.getDisplayStacks().removeIf(hidden);
+            entries.getSearchTabStacks().removeIf(hidden);
+        });
     }
 
     // Fabric appends a stack whose anchor the tab doesn't list; throwing as NeoForge does lets the next anchor be tried.
