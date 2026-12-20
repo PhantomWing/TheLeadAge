@@ -6,6 +6,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 /**
  * {@code @ExpectPlatform} bridge that adds to an existing creative tab. Architectury's
@@ -24,6 +25,12 @@ public final class CreativeTabPlatform {
 
     @ExpectPlatform
     public static void modify(ResourceKey<CreativeModeTab> tab, Consumer<Inserter> contents) {
+        throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
+    }
+
+    /** Takes the stacks {@code hidden} picks out of a tab, once the mod that owns it has filled it. */
+    @ExpectPlatform
+    public static void remove(ResourceKey<CreativeModeTab> tab, Predicate<ItemStack> hidden) {
         throw new AssertionError("@ExpectPlatform stub – replaced per loader at build time");
     }
 }
