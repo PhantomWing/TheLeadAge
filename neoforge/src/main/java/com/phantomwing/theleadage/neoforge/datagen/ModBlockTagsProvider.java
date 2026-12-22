@@ -147,11 +147,21 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         // Dense lead and the full leaded glass blocks (like vanilla glass) are impermeable: no water
         // droplets drip through, and they seal cleanly against water. NOTE: panes are deliberately NOT
-        // here — vanilla glass panes aren't impermeable either. Panes stop rain by blocking motion
-        // (MOTION_BLOCKING heightmap) via paneProps().forceSolidOn(), not through this tag.
+        // here — vanilla glass panes aren't impermeable either.
         tag(BlockTags.IMPERMEABLE)
                 .addTag(ModTags.Blocks.LEAD_BLOCKS)
                 .addTag(ModTags.Blocks.LEADED_GLASS_BLOCKS);
+
+        // From 26.3 rain, snow and lightning stop only at the blocks in this tag, not at any solid one, and fell
+        // through lead's. Its stairs, slabs, walls, doors, trapdoors, bars, chain, lantern and plate are in it already
+        // through vanilla's tags of those shapes; the weights go in as vanilla's anvils do, the torches stay out.
+        tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+                .addTag(ModTags.Blocks.SOLID_LEAD_BLOCKS)
+                .addTag(ModTags.Blocks.LEADED_GLASS_BLOCKS)
+                .addTag(ModTags.Blocks.LEAD_WEIGHTS)
+                .add(ModBlocks.LEAD_ORE.get(), ModBlocks.DEEPSLATE_LEAD_ORE.get(), ModBlocks.RAW_LEAD_BLOCK.get(),
+                        ModBlocks.LEAD_GRATE.get(), ModBlocks.LEAD_BULB.get())
+                .add(leadedGlassPanes);
 
         // Leaded glass + the panes (incl. all dyed glass) need a pickaxe to drop, but any
         // tier (fragile like glass), so they're only mineable/pickaxe — not NEEDS_STONE_TOOL.

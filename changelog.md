@@ -1,3 +1,9 @@
+# 1.3.1
+
+### Fixes
+- Fixed rain, snow and lightning falling through lead blocks, leaded glass and Lead Weights
+
+
 # 1.3.0
 
 ### Additions
