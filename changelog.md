@@ -23,6 +23,7 @@
 - Fixed the `c:armors/nautilus` tag having no name in JEI and EMI
 - Fixed lead ores, raw lead and lead gear blasting in half of iron's time in a Blast Furnace
 - Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
+- Fixed rain, snow and lightning falling through lead blocks, leaded glass and Lead Weights
 
 
 # 1.2.1
