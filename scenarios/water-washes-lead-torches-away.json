@@ -1,0 +1,194 @@
+{
+  "name": "Water washes Lead Torches away",
+  "gamemode": "creative",
+  "steps": [
+    {
+      "fill": [
+        -5,
+        0,
+        1
+      ],
+      "to": [
+        5,
+        0,
+        1
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        -5,
+        0,
+        -2
+      ],
+      "to": [
+        5,
+        0,
+        -2
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        -5,
+        0,
+        -1
+      ],
+      "to": [
+        -5,
+        0,
+        0
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "fill": [
+        5,
+        0,
+        -1
+      ],
+      "to": [
+        5,
+        0,
+        0
+      ],
+      "block": "minecraft:stone"
+    },
+    {
+      "setblock": [
+        -3,
+        0,
+        0
+      ],
+      "block": "minecraft:torch"
+    },
+    {
+      "setblock": [
+        -1,
+        0,
+        0
+      ],
+      "block": "theleadage:lead_torch"
+    },
+    {
+      "setblock": [
+        1,
+        0,
+        0
+      ],
+      "block": "theleadage:lead_wall_torch[facing=north]"
+    },
+    {
+      "setblock": [
+        3,
+        0,
+        0
+      ],
+      "block": "minecraft:wall_torch[facing=north]"
+    },
+    {
+      "look": [
+        0.5,
+        0,
+        0.5
+      ]
+    },
+    {
+      "wait": 10
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        0,
+        0
+      ],
+      "is": "minecraft:torch"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "is": "theleadage:lead_torch"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "is": "theleadage:lead_wall_torch"
+    },
+    {
+      "expect": "block",
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "is": "minecraft:wall_torch"
+    },
+    {
+      "screenshot": "before-the-water"
+    },
+    {
+      "fill": [
+        -4,
+        0,
+        -1
+      ],
+      "to": [
+        4,
+        0,
+        -1
+      ],
+      "block": "minecraft:water"
+    },
+    {
+      "wait": 40
+    },
+    {
+      "screenshot": "after-the-water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -3,
+        0,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "is": "minecraft:water"
+    },
+    {
+      "expect": "block",
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "is": "minecraft:water"
+    }
+  ]
+}
