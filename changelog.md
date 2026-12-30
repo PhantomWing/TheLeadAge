@@ -1,3 +1,9 @@
+# 1.3.2
+
+### Fixes
+- Fixed water not washing away Lead Torches
+
+
 # 1.3.1
 
 ### Fixes

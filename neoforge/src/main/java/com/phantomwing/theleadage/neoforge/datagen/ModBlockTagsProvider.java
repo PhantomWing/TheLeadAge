@@ -94,6 +94,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // (vanilla lists only the standing torches here, not the wall variants).
         tag(BlockTags.WALL_POST_OVERRIDE).add(ModBlocks.LEAD_TORCH.get());
 
+        // From 26.3 water washes away only what this tag holds, and stopped at the torches as at a wall: vanilla lists
+        // each torch of its own here, standing and on a wall.
+        tag(BlockTags.WASHED_AWAY_BY_FLUIDS).add(ModBlocks.LEAD_TORCH.get(), ModBlocks.LEAD_WALL_TORCH.get());
+
         // Creepers and pillagers both give burning lead a wide berth (see LeadFumeRepellent) — the
         // torches and the lantern alike. The lantern is enclosed, so it never doses players with fumes,
         // but it is still a lead flame and they still want nothing to do with it. The two tags are kept
