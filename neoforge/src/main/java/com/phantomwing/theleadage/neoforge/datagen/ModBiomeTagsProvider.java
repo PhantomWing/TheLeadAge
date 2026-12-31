@@ -1,6 +1,5 @@
 package com.phantomwing.theleadage.neoforge.datagen;
 
-import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.tags.CommonTags;
 import com.phantomwing.theleadage.tags.ModTags;
 import net.minecraft.core.HolderLookup;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBiomeTagsProvider extends BiomeTagsProvider {
     public ModBiomeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, TheLeadAge.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

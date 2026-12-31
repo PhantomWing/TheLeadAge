@@ -56,7 +56,7 @@ import java.util.List;
  */
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
-        super(output, TheLeadAge.MOD_ID);
+        super(output);
     }
 
     private static final Identifier STAINED_LEADED_GLASS = TheLeadAge.resourceLocation("block/stained_leaded_glass");

@@ -1,6 +1,5 @@
 package com.phantomwing.theleadage.neoforge.datagen;
 
-import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.tags.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -23,7 +22,7 @@ public class ModEntityTypeTagsProvider extends EntityTypeTagsProvider {
     }
 
     public ModEntityTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, TheLeadAge.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

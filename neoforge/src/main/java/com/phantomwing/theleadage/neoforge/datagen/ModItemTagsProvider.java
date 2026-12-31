@@ -1,6 +1,5 @@
 package com.phantomwing.theleadage.neoforge.datagen;
 
-import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.block.ModBlocks;
 import com.phantomwing.theleadage.item.ModItems;
 import com.phantomwing.theleadage.tags.CommonTags;
@@ -47,7 +46,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("farmersdelight", "tools/knives"));
 
     public ModItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, TheLeadAge.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

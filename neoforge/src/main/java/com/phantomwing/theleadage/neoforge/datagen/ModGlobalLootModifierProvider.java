@@ -1,6 +1,5 @@
 package com.phantomwing.theleadage.neoforge.datagen;
 
-import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.loot.LeadLootSpec;
 import com.phantomwing.theleadage.neoforge.loot.ReplaceItemModifier;
 import net.minecraft.core.Holder;
@@ -22,7 +21,7 @@ import java.util.function.Supplier;
  */
 public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
     public ModGlobalLootModifierProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, TheLeadAge.MOD_ID);
+        super(output, registries);
     }
 
     @Override

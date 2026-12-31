@@ -40,7 +40,7 @@ ext.manifestProps = { ->
     def mcPatch = (p.size() > 2 ? p[2] as int : 0)
     def mcNext = "${p[0]}.${p[1]}.${mcPatch + 1}".toString()   // 26.4 -> 26.4.1 (exclusive upper)
     // Floor = LOWEST supported game version, which differs from the build target whenever the
-    // mod spans a compatible run of versions. On this branch it does not: 26.4 stands alone.
+    // mod spans a compatible run of versions, as here: 26.4 and 26.4.1.
     def mcFloor = rootProject.supported_minecraft_versions.tokenize(' ,').first()
     // major.minor of a version, ignoring any +build / -qualifier suffix.
     def mm = { String v -> def q = v.takeWhile { it != '+' && it != '-' }.tokenize('.'); "${q[0]}.${q[1]}".toString() }
@@ -67,12 +67,12 @@ ext.manifestProps = { ->
             dep_minecraft_fabric     : ">=${mcFloor} <${mcNext}".toString(),
             dep_fabricloader         : ">=${rootProject.fabric_loader_version}".toString(),
             dep_fabric_api           : ">=${fabricApiFloor}".toString(),
-            dep_architectury_fabric  : ">=${mm(rootProject.architectury_version)}".toString(),
+            dep_architectury_fabric  : ">=${mm(rootProject.architectury_min_version)}".toString(),
             dep_cloth                : ">=${mm(rootProject.cloth_config_version)}".toString(),
             dep_loader_neoforge      : rootProject.loader_version_range,
             dep_neoforge             : rootProject.neo_version_range,
             dep_minecraft_neoforge   : "[${mcFloor},${mcNext})".toString(),
-            dep_architectury_neoforge: "[${mm(rootProject.architectury_version)},)".toString(),
+            dep_architectury_neoforge: "[${mm(rootProject.architectury_min_version)},)".toString(),
     ]
 }
 

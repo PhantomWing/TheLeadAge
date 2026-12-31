@@ -1,6 +1,5 @@
 package com.phantomwing.theleadage.neoforge.datagen;
 
-import com.phantomwing.theleadage.TheLeadAge;
 import com.phantomwing.theleadage.damage.ModDamageTypes;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 /** Takes the lookup with this mod's own damage types in it, not the vanilla one the other tag providers get. */
 public class ModDamageTypeTagsProvider extends DamageTypeTagsProvider {
     public ModDamageTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, TheLeadAge.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
