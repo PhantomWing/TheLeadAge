@@ -16,6 +16,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.ChunkTerrainBuilder;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
@@ -27,6 +28,7 @@ import com.phantomwing.theleadage.block.custom.LeadedGlassDyes;
 import com.phantomwing.theleadage.world.vein.LeadVeinHolder;
 import java.lang.reflect.Field;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
@@ -41,6 +43,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.EnumSet;
 import java.util.List;
 import com.phantomwing.theleadage.item.ModItems;
 import com.phantomwing.theleadage.recipe.StainedLeadedGlassRecipe;
@@ -258,6 +261,26 @@ public final class TestCompat {
     /** The recipe that crafts dyed leaded glass in a dye mod's colour. Its constructor lost the category in 26.1. */
     public static StainedLeadedGlassRecipe stainedLeadedGlassRecipe() {
         return new StainedLeadedGlassRecipe();
+    }
+
+    /** Places the mod's feature of that name around {@code pos}. 26.3 made a configured feature a feature of its own. */
+    public static void placeFeature(ServerLevel level, String path, RandomSource random, BlockPos pos) {
+        // An ore asks how high the ground is, which a chunk reads once and doesn't follow.
+        for (BlockPos corner : List.of(pos.offset(-8, 0, -8), pos.offset(-8, 0, 8), pos.offset(8, 0, -8), pos.offset(8, 0, 8))) {
+            Heightmap.primeHeightmaps(level.getChunkAt(corner), EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG));
+        }
+        level.registryAccess().lookupOrThrow(Registries.FEATURE)
+                .getValueOrThrow(ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(TheLeadAge.MOD_ID, path)))
+                .place(level, level.getChunkSource().getGenerator(), random, pos);
+    }
+
+    /** The mod's placed features vanilla's biome of that name has, once the loader has put them in, or none without the biome. */
+    public static Optional<Set<String>> modFeaturesIn(ServerLevel level, String biome) {
+        return level.registryAccess().lookupOrThrow(Registries.BIOME).getOptional(vanillaId(biome))
+                .map(found -> found.getGenerationSettings().features().stream().flatMap(HolderSet::stream)
+                        .flatMap(feature -> feature.unwrapKey().stream()).map(ResourceKey::identifier)
+                        .filter(id -> id.getNamespace().equals(TheLeadAge.MOD_ID)).map(Identifier::getPath)
+                        .collect(Collectors.toSet()));
     }
 
     /** The level's noise settings of that name. Registry lookups were renamed in 1.21.2. */

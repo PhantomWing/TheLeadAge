@@ -189,7 +189,8 @@ public class LeadedGlassPaneBlock extends Block implements EntityBlock, SimpleWa
             case DOWN -> AttachFace.FLOOR;
             default -> AttachFace.WALL;
         };
-        boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        // The source alone: flowing water is Fluids.WATER too from 26.4, and waterlogged there this would be a source of its own.
+        boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
         BlockState state = defaultBlockState().setValue(FACE, face).setValue(FACING, context.getHorizontalDirection())
                 .setValue(WATERLOGGED, waterlogged);
         if (!type.isDynamic()) {

@@ -1,0 +1,11 @@
+{
+  "type": "theleadage:lead_ore",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "minecraft:ice_caves",
+      "#theleadage:has_lead_ore"
+    ]
+  },
+  "features": "theleadage:ice_cave_ore_lead"
+}

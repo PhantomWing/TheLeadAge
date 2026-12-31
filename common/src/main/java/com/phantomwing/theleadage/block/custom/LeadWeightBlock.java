@@ -85,7 +85,8 @@ public class LeadWeightBlock extends FallingBlock implements SimpleWaterloggedBl
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER;
+        // The source alone: flowing water is Fluids.WATER too from 26.4, and waterlogged there this would be a source of its own.
+        boolean waterlogged = context.getLevel().getFluidState(context.getClickedPos()).isSourceOfType(Fluids.WATER);
         return defaultBlockState()
                 .setValue(HANGING, canHang(context.getLevel(), context.getClickedPos()))
                 .setValue(WATERLOGGED, waterlogged);

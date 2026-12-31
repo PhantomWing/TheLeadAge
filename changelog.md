@@ -13,6 +13,7 @@
 - Added compatibility with JEI: Lead Pressure Plates, Lead Torches and Lead Lanterns have an info page
 - Added the Lead Sword and Lead Axe to the `c:tools/melee_weapon` tag and the Lead Pickaxe to `c:tools/mining_tool`, as NeoForge lists vanilla's
 - Ported to Minecraft 26.4 and 26.4.1
+- Lead ores also generate in the walls of Ice Caves
 
 ### Changes
 - Lead Bulbs, lead armor, Lead Weights and leaded glass panes now have their own subtitles
@@ -25,6 +26,7 @@
 - Fixed a crash on startup with unofficial NeoForge ports of Farmer's Delight
 - Fixed rain, snow and lightning falling through lead blocks, leaded glass and Lead Weights
 - Fixed water not washing away Lead Torches
+- Fixed lead ores not generating in tuff
 
 
 # 1.2.1

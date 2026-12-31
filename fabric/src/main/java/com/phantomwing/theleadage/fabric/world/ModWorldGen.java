@@ -5,6 +5,7 @@ import com.phantomwing.theleadage.tags.ModTags;
 import com.phantomwing.theleadage.world.ModPlacedFeatures;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 /**
@@ -24,9 +25,14 @@ public final class ModWorldGen {
             return;
         }
         BiomeModifications.addFeature(
-                BiomeSelectors.tag(ModTags.Biomes.HAS_LEAD_ORE),
+                BiomeSelectors.tag(ModTags.Biomes.HAS_LEAD_ORE).and(BiomeSelectors.excludeByKey(Biomes.ICE_CAVES)),
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModPlacedFeatures.ORE_LEAD);
+        // The Ice Caves take the ore made for their walls in place of the overworld's.
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(ModTags.Biomes.HAS_LEAD_ORE).and(BiomeSelectors.includeByKey(Biomes.ICE_CAVES)),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                ModPlacedFeatures.ICE_CAVE_ORE_LEAD);
         // Extra dense small-vein band in the lead-rich biomes (swamps), on top of the main band.
         BiomeModifications.addFeature(
                 BiomeSelectors.tag(ModTags.Biomes.HAS_EXTRA_LEAD_ORE),

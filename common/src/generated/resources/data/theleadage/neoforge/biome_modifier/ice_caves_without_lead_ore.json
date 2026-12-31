@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:remove_features",
+  "biomes": "minecraft:ice_caves",
+  "features": "theleadage:ore_lead",
+  "steps": "underground_ores"
+}

@@ -114,7 +114,7 @@ public class LeadWeightItem extends BlockItem {
     private void placeResting(ServerLevel level, BlockPos cell) {
         BlockState state = getBlock().defaultBlockState();
         if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
-            state = state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(cell).is(Fluids.WATER));
+            state = state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(cell).isSourceOfType(Fluids.WATER));
         }
         level.setBlock(cell, state, Block.UPDATE_ALL);
         BlockSoundSet sound = state.getSounds(level);
