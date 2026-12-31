@@ -1,3 +1,9 @@
+# 1.3.3
+
+### Fixes
+- Fixed lead ores not generating in tuff
+
+
 # 1.3.2
 
 ### Fixes

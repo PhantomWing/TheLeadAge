@@ -7,17 +7,26 @@ import com.phantomwing.theleadage.effect.LeadFumes;
 import com.phantomwing.theleadage.effect.LeadWater;
 import com.phantomwing.theleadage.effect.RecedingLeads;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.phantomwing.theleadage.gametest.TestCompat.COD;
@@ -25,6 +34,9 @@ import static com.phantomwing.theleadage.gametest.TestCompat.DROWNED;
 import static com.phantomwing.theleadage.gametest.TestCompat.fail;
 import static com.phantomwing.theleadage.gametest.TestCompat.fallingWater;
 import static com.phantomwing.theleadage.gametest.TestCompat.flowingWater;
+import static com.phantomwing.theleadage.gametest.TestCompat.mockPlayer;
+import static com.phantomwing.theleadage.gametest.TestCompat.moveTo;
+import static com.phantomwing.theleadage.gametest.TestCompat.use;
 
 /**
  * Game tests for the water raw lead contaminates: it doesn't reach the water under the lead, never goes upstream, a
@@ -54,6 +66,48 @@ public final class LeadWaterGameTest {
             fail(helper, "Raw lead leaked into the water under it");
         } else {
             helper.succeed();
+        }
+    }
+
+    /**
+     * A leaded glass pane or a lead weight takes up still water it is set in, and leaves flowing water be: waterlogged
+     * there, it would be a source nobody made. From 26.4 flowing water is {@code Fluids.WATER} as well. Each is set in the
+     * water's place, and the weight also thrown onto the ground there.
+     */
+    public static void flowingWaterDoesntWaterlog(GameTestHelper helper) {
+        BlockPos at = new BlockPos(1, 3, 1);
+        helper.setBlock(at.below(), Blocks.STONE);
+        Player player = mockPlayer(helper, GameType.CREATIVE);
+        moveTo(player, Vec3.atBottomCenterOf(helper.absolutePos(at.west().below())));
+        player.setYRot(-90);
+        player.setYHeadRot(-90);
+        List<String> problems = new ArrayList<>();
+        for (BlockState water : List.of(Blocks.WATER.defaultBlockState(), flowing(4))) {
+            boolean still = water == Blocks.WATER.defaultBlockState();
+            for (Block block : List.of(ModBlocks.LEADED_GLASS_PANEL.get(), ModBlocks.LEAD_WEIGHT.get())) {
+                helper.setBlock(at, water);
+                BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(helper.absolutePos(at)), Direction.UP, helper.absolutePos(at), false);
+                BlockState placed = block.getStateForPlacement(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, new ItemStack(block), hit));
+                expectWaterlogged(placed, still, "set in", water, problems);
+            }
+            helper.setBlock(at, water);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModBlocks.LEAD_WEIGHT.get()));
+            use(ModBlocks.LEAD_WEIGHT.get().asItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            expectWaterlogged(helper.getBlockState(at), still, "thrown into", water, problems);
+        }
+        clear(helper, at);
+        if (problems.isEmpty()) {
+            helper.succeed();
+        } else {
+            fail(helper, String.join("; ", problems));
+        }
+    }
+
+    private static void expectWaterlogged(BlockState placed, boolean expected, String how, BlockState water, List<String> problems) {
+        if (!placed.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            problems.add(how + " " + water + ", nothing was placed: " + placed);
+        } else if (placed.getValue(BlockStateProperties.WATERLOGGED) != expected) {
+            problems.add(how + " " + water + ", " + placed);
         }
     }
 
