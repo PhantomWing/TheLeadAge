@@ -103,8 +103,8 @@ water of the full amount, `getFlowing` taking the amount alone.
   registered only with the mod, `GrapplingHookPackHandler` on NeoForge). YACL's 26.3 NeoForge build (3.9.7) writes
   `[26.2,26.3)` in its `neoforge.mods.toml`, but under the quoted key `[["dependencies.yet_another_config_lib_v3"]]`,
   which TOML reads as one key with a dot in it rather than FML's `dependencies.<modid>` table, so the range is never
-  enforced and it loads on 26.3 with Grappling Hooks 5.4.0, as their authors ship them. Neither has a 26.4 build (2026-12-09), so `enable_grappling_hooks`
-  is off here and the hook's data waits behind its load conditions. NeoForge's server scenarios leave
+  enforced and it loads on 26.3 with Grappling Hooks 5.4.0, as their authors ship them. On 26.4 the dev runs load
+  Grappling Hooks 5.5.0 and YACL 3.9.12, and a scenario crafts and throws the hook. NeoForge's server scenarios leave
   the pair out: with them the dev client quick-playing into the server never left the title screen. NeoForge's Create, Mekanism, EMI, Backported Spears and Vanilla Backport have nothing
   for 26.3 or 26.4, and the spear, nautilus armour, their loot and mob spears and the bars, chains and lanterns tags are
   vanilla's here. The 1.21.1 Create recipes datagen never deletes (`pressing/lead_sheet`, `splashing/crushed_raw_lead`)
