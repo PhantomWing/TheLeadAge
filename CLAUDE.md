@@ -115,7 +115,7 @@ water of the full amount, `getFlowing` taking the amount alone.
   run passes the folder as `theleadage.datagen.fabricOutput`), each under `fabric:load_conditions` alone: the Press makes
   Lead Sheets, Crushed Raw Lead (`create:crushed_raw_lead`) is washed into 9 nuggets and smelted or blasted into an
   ingot, and the ore, raw lead and its block are crushed, which Create Fly leaves out. Their unlock advancements take
-  26.3's `recipes`. Create Fly has no 26.4 build (2026-12-09), so `enable_create_fly` is off here and the recipes wait
+  26.3's `recipes`. Create Fly has no 26.4 build (2027-01-01), so 1.3.0's changelog here leaves it out - it goes in the update after one is out - and `enable_create_fly` is off here and the recipes wait
   behind their conditions; on 26.3 the Fabric dev runs load Create Fly 26.3-6.0.9-2, a beta and its first 26.3 build
   (2026-11-07), the game tests too, but for the portal's server scenarios (`fabric/build.gradle` knows them by
   their init scripts). Its own recipes are 26.2's to the byte, and it ships none of lead, so nothing clashes with these.
